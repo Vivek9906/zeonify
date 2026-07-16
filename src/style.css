@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 /* 
   Zeonify - Vanilla CSS Stylesheet
   Replaces TailwindCSS with standard CSS custom properties and semantic classes.
@@ -21,7 +22,7 @@
     --border-glass: rgba(255, 255, 255, 0.05);
 
     /* Fonts */
-    --font-family: 'Inter', sans-serif;
+    --font-family: 'Plus Jakarta Sans', sans-serif;
 
     /* Spacing */
     --spacing-container: 2rem;
@@ -463,14 +464,14 @@ img {
 }
 
 /* Footer */
-footer { background: rgba(255,255,255,0.02); border-top: 1px solid rgba(255,255,255,0.06); padding-bottom: 80px; }
+footer { background: rgba(255,255,255,0.02); border-top: none; padding-bottom: 80px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding: 64px 0 40px; }
 .footer-brand p { font-size: 14px; color: #64748b; line-height: 1.7; margin-top: 12px; max-width: 240px; }
 .footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #475569; margin-bottom: 16px; }
 .footer-col a { display: block; font-size: 14px; color: #64748b; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
 .footer-col a:hover { color: #e2e8f0; }
-.footer-newsletter input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 14px; color: #fff; font-size: 13px; width: 100%; box-sizing: border-box; margin-top: 8px; }
-.footer-newsletter button { margin-top: 10px; width: 100%; background: #FFD700; color: #0a0e1a; font-weight: 700; font-size: 13px; padding: 10px; border: none; border-radius: 8px; cursor: pointer; }
+.footer-newsletter input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 12px; color: #fff; font-size: 12px; width: 100%; max-width: 240px; box-sizing: border-box; margin-top: 8px; }
+.footer-newsletter button { margin-top: 10px; width: 100%; max-width: 240px; background: #FFD700; color: #0a0e1a; font-weight: 700; font-size: 12px; padding: 8px; border: none; border-radius: 8px; cursor: pointer; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 24px 0 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #475569; }
 @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
@@ -844,9 +845,9 @@ footer {
 
 @media (max-width: 768px) {
   .about-hero-inner { grid-template-columns: 1fr; gap: 48px; }
-  .about-stats-row { flex-wrap: wrap; gap: 16px; }
-  .about-stat-divider { display: none; }
-  .about-stat { padding: 0; }
+  .about-stats-row { flex-wrap: nowrap; gap: 16px; overflow-x: auto; }
+  .about-stat-divider { display: block; }
+  .about-stat { padding: 0; flex: 1; text-align: center; }
 }
 
 
@@ -1063,4 +1064,1311 @@ footer {
   border-radius: 50%;
   padding: 4px;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================
+   RESPONSIVE & MISSING CSS FIXES
+   ========================================= */
+
+/* 1. Topbar & Brand text */
+.brand-logo img {
+    height: 3rem !important; /* Override the crazy 24rem */
+    max-width: 100%;
+}
+@media (max-width: 600px) {
+    .brand-logo span {
+        display: none !important; /* Hide Zeonify Global text on mobile */
+    }
+    .btn-cta {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+    }
+    .btn-cta span:first-child {
+        /* Optional: change text or just let it shrink */
+    }
+}
+
+/* 2. Bottom Navbar Scrollable */
+.navbar {
+    width: 95vw;
+    max-width: max-content;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+}
+
+/* 3. Missing About Page Styles */
+.about-hero {
+    padding: 120px 0 60px;
+    position: relative;
+    z-index: 10;
+}
+.about-hero-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.about-heading {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+.about-subtext {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 500px;
+}
+.about-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+}
+.about-stats-row::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Webkit */
+}
+.about-stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+.about-stat-label {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.about-stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+}
+.about-pill-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.about-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 24px;
+    border-radius: 16px;
+    transition: transform 0.3s, background 0.3s;
+}
+.about-pill:hover {
+    transform: translateX(-10px);
+    background: rgba(255,255,255,0.05);
+}
+.pill-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+.pill-sub {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+    .about-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .about-stats-row {
+        gap: 20px;
+        flex-wrap: nowrap;
+    }
+    .about-stat-divider {
+        display: block;
+    }
+    .about-stat {
+        flex: 1; 
+        text-align: center;
+    }
+}
+
+/* 4. Global Responsive & Utility Overrides */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: clamp(2rem, 8vw, 3.5rem) !important;
+    }
+    .hero-desc {
+        font-size: 1rem !important;
+        padding: 0 1rem;
+    }
+    .flex-col.md\:flex-row {
+        flex-direction: column !important;
+    }
+    /* Undo forced 1 column if it's meant to be row on mobile, 
+       but typically bento grids, footer grids should be 1 column. */
+    .bento-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .timeline::before {
+        display: none !important;
+    }
+    .timeline-item {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+    .timeline-content::before {
+        display: none !important;
+    }
+    .service-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* =========================================
+   OVERHAUL: SIDEBAR, CAROUSELS, HERO BOUNDS
+   ========================================= */
+
+/* 1. Sidebar Nav Overrides */
+.navbar {
+    /* Reset previous rules */
+    display: none;
+}
+.sidebar-nav {
+    position: fixed;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+    background: rgba(15, 22, 41, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 20px 12px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.sidebar-nav .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.sidebar-nav .nav-link {
+    color: #94a3b8;
+    transition: color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sidebar-nav .nav-link:hover {
+    color: #fff;
+    transform: scale(1.15) translateX(2px);
+}
+
+@media (max-width: 768px) {
+    .sidebar-nav {
+        left: 10px;
+        padding: 16px 10px;
+    }
+    .sidebar-nav .nav-links {
+        gap: 1.25rem;
+    }
+    .sidebar-nav .nav-link svg {
+        width: 18px;
+        height: 18px;
+    }
+    /* Add subtle padding to body on mobile so text doesn't hide behind sidebar */
+    /* Removed padding-left to keep website full width */
+    /* Ensure the topbar brand text is hidden properly on small screens */
+    .brand-text {
+        display: none !important;
+    }
+    .btn-cta {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* 2. Side-by-Side Swipeable Carousels for Mobile */
+@media (max-width: 768px) {
+    .bento-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 20px;
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+        gap: 16px !important;
+    }
+    .bento-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .bento-card, .bento-large, .bento-wide {
+        flex: 0 0 85%;
+        max-width: 320px;
+        scroll-snap-align: center;
+        margin-right: 16px;
+    }
+
+    /* Services Grid (2x3) */
+    .services-carousel {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+    .services-carousel .spotlight-card {
+        padding: 12px !important;
+    }
+    .services-carousel .card-title {
+        font-size: 0.85rem !important;
+        margin-bottom: 4px !important;
+    }
+    .services-carousel .card-desc {
+        font-size: 0.75rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 12px !important;
+    }
+    .services-carousel .icon-box {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 1.1rem !important;
+        margin-bottom: 12px !important;
+    }
+    .services-carousel .link-action {
+        font-size: 0.75rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* Testimonials Marquee Carousel */
+    .marquee-track, .marquee-content {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 20px;
+        animation: none !important; /* Disable auto scroll on mobile to allow manual swipe */
+    }
+    .testimonial-card {
+        flex: 0 0 85%;
+        max-width: 320px;
+        scroll-snap-align: center;
+    }
+}
+
+/* 3. Hero Animation Fitting */
+.liquid-flow {
+    width: 80vw !important;
+    height: 80vw !important;
+    max-width: 500px;
+    max-height: 500px;
+}
+.liquid-flow::before, .liquid-flow::after {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50% !important;
+}
+
+
+/* =========================================
+   UI POLISH: HYBRID NAV, SIZING, SPACING
+   ========================================= */
+
+/* 1. Hybrid Navbar */
+.sidebar-nav { display: none; } /* Clear old sidebar CSS */
+
+.main-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    background: rgba(15, 22, 41, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 14px 40px; /* Increased from 10px 28px */
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.main-nav .nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem; /* Increased from 1.5rem */
+}
+.main-nav .nav-icon {
+    display: none;
+}
+.main-nav .nav-text {
+    font-size: 1rem; /* Increased from 0.875rem */
+    font-weight: 500;
+    color: #94a3b8;
+    transition: color 0.2s, transform 0.2s;
+}
+.main-nav .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.main-nav .nav-link:hover .nav-text {
+    color: #fff;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .main-nav {
+        top: 50%;
+        left: 10px;
+        bottom: auto;
+        transform: translateY(-50%);
+        padding: 16px 10px;
+        flex-direction: column;
+        border-radius: 100px;
+        width: auto;
+    }
+    .main-nav .nav-links {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+    .main-nav .nav-text {
+        display: none;
+    }
+    .main-nav .nav-icon {
+        display: block;
+        width: 18px;
+        height: 18px;
+        color: #94a3b8;
+        transition: color 0.2s, transform 0.2s;
+    }
+    .main-nav .nav-link:hover .nav-icon {
+        color: #fff;
+        transform: scale(1.15) translateX(2px);
+    }
+}
+
+/* 2. Topbar Adjustments for Mobile */
+@media (max-width: 768px) {
+    .brand-logo img {
+        height: 2.2rem !important; /* Smaller logo */
+    }
+    .btn-cta {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.75rem !important;
+    }
+}
+
+/* 3. Carousels: Shrink Cards & Hide Scrollbars */
+@media (max-width: 768px) {
+    .bento-card, .bento-large, .bento-wide {
+        max-width: 260px !important; /* Smaller cards to prevent bulkiness */
+        flex: 0 0 75% !important;
+    }
+    .testimonial-card {
+        max-width: 220px !important; /* Decreased testimonial size */
+        flex: 0 0 70% !important;
+    }
+}
+/* Fully hide scrollbar globally for any horizontally scrolling element */
+::-webkit-scrollbar {
+    display: none;
+}
+* {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 4. Subscribe Newsletter Spacing */
+.footer-newsletter form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.footer-newsletter input {
+    margin-top: 0 !important;
+}
+.footer-newsletter button {
+    margin-top: 0 !important;
+}
+@media (min-width: 768px) {
+    .footer-newsletter form {
+        flex-direction: column; /* Or row if you want them side by side */
+    }
+}
+
+/* 5. Work Cards Text Overlay Limit */
+.project-overlay {
+    background: linear-gradient(to top, rgba(10,14,26,1) 10%, rgba(10,14,26,0.85) 50%, transparent 100%) !important;
+    padding: 60px 20px 20px !important;
+    height: auto; /* Allow natural height, don't cover whole card */
+    max-height: 50%; /* Strictly limit gradient reach */
+}
+
+
+/* --- ZEONIFY OVERHAUL CSS ADDITIONS --- */
+
+/* Task 1: Expanded Services/Industries Grid */
+.industries-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+@media (min-width: 768px) {
+    .industries-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+    .industries-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}
+.industry-card {
+    padding: 2rem;
+    border-radius: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.industry-card .icon-box {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--color-brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+.industry-card:hover .icon-box {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Task 2: 5-item stats */
+.stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Task 3: Modernized Bento Grid */
+.bento-icon-container {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+    border: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+.bento-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.glow-hover:hover {
+    box-shadow: 0 0 30px rgba(14, 165, 233, 0.15);
+    border-color: rgba(14, 165, 233, 0.3);
+}
+
+/* Task 4: Industries We Serve Badges */
+.industries-badge-grid {
+    /* grid handled by utility classes */
+}
+.industry-badge {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    padding: 1rem 1.5rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+.industry-badge:hover {
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.1);
+}
+.badge-icon {
+    font-size: 1.25rem;
+}
+
+/* Task 5: Proven Development Process */
+.process-step {
+    /* flex layout handled by utility classes */
+}
+.process-card {
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+/* Task 6: Footer Rebuild */
+@media (min-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr !important;
+    }
+}
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.footer-col h4 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+.footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-size: 14px;
+}
+.footer-col a:hover {
+    color: white;
+}
+.footer-cta-row {
+    position: relative;
+}
+
+/* Task 8: Nav Auto-hide */
+.nav--hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+#topbar {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+#navbar {
+    transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s;
+}
+
+/* Task 9: Testimonials Carousel */
+.carousel-track {
+    display: flex;
+    transition: transform 0.1s linear;
+}
+.carousel-container.is-dragging .carousel-track {
+    transition: none;
+}
+.carousel-container.is-dragging .testimonial-card {
+    transform: scale(0.98);
+}
+.carousel-arrow.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+}
+.carousel-dots button.active {
+    background-color: var(--color-brand-primary);
+    width: 2rem;
+}
+
+/* Task 11: Loading Animation */
+#page-loader {
+    z-index: 99999;
+}
+#page-loader.loader--hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+@keyframes pulse-slow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+
+/* Task 7: Portfolio Grid */
+.portfolio-filters .filter-btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-glass);
+    color: #94a3b8;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.portfolio-filters .filter-btn:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+.portfolio-filters .filter-btn.active {
+    background: var(--color-brand-primary);
+    color: white;
+    border-color: var(--color-brand-primary);
+}
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    grid-auto-flow: dense;
+}
+@media (min-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.portfolio-card {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    display: block;
+    aspect-ratio: 4/3;
+}
+.portfolio-card.tall {
+    aspect-ratio: 3/4;
+}
+@media (min-width: 768px) {
+    .portfolio-card.tall {
+        grid-row: span 2;
+    }
+}
+.portfolio-img-wrapper {
+    width: 100%;
+    height: 100%;
+}
+.portfolio-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.portfolio-card:hover .portfolio-img-wrapper img {
+    transform: scale(1.05);
+}
+.portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+}
+.portfolio-card:hover .portfolio-overlay {
+    opacity: 1;
+}
+.portfolio-content {
+    transform: translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.portfolio-card:hover .portfolio-content {
+    transform: translateY(0);
+}
+.portfolio-tag {
+    font-size: 0.875rem;
+    color: var(--color-brand-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+.portfolio-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+.portfolio-desc {
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    max-width: 90%;
+}
+.portfolio-metric {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
+    color: white;
+    font-family: monospace;
+    font-weight: 600;
+    margin-right: 1rem;
+}
+.portfolio-link {
+    color: white;
+    font-weight: 500;
+    position: relative;
+}
+.portfolio-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: white;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+.portfolio-card:hover .portfolio-link::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+.portfolio-card.hidden {
+    display: none;
+}
+
+/* --- UI REFINEMENT OVERRIDES --- */
+
+/* 1. Process Section Layout Fixes */
+.process-section {
+    position: relative;
+    padding: 2rem 0;
+}
+.process-step {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 3rem;
+    position: relative;
+}
+.process-card {
+    padding: 2.5rem;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 1.5rem;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin-top: 2rem;
+}
+.process-number {
+    position: absolute;
+    top: 0.5rem;
+    right: 1.5rem;
+    font-size: 7rem;
+    line-height: 1;
+    font-weight: 800;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+@media (min-width: 768px) {
+    .process-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: rgba(255,255,255,0.1);
+        transform: translateX(-50%);
+    }
+    .process-step {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    .process-step:nth-child(odd) {
+        flex-direction: row;
+    }
+    .process-step:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+    .process-step > div {
+        width: 45%; /* leaves 10% gap in middle */
+    }
+    .process-step:nth-child(odd) .process-card {
+        margin-left: auto;
+    }
+    .process-step:nth-child(even) .process-card {
+        margin-right: auto;
+    }
+    .process-card {
+        margin-top: 0;
+    }
+    .process-step:nth-child(odd) .process-number {
+        left: -1.5rem;
+        right: auto;
+    }
+    .process-step:nth-child(even) .process-number {
+        right: -1.5rem;
+        left: auto;
+    }
+}
+
+/* 2. Testimonials Fixes */
+#testimonials {
+    padding-bottom: 5rem;
+}
+.carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+.testimonial-card {
+    min-width: 320px;
+    max-width: 400px;
+    flex-shrink: 0;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+.testimonial-card .quote-icon {
+    font-size: 4rem;
+    color: var(--color-brand-primary);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: -1.5rem;
+}
+.testimonial-card p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+.avatar-initials {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+}
+
+/* 3. Floating Industries Animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+.industry-badge {
+    animation: float 6s ease-in-out infinite;
+}
+/* Stagger the animations so they don't all float together */
+.industry-badge:nth-child(2n) { animation-delay: 1s; }
+.industry-badge:nth-child(3n) { animation-delay: 2s; }
+.industry-badge:nth-child(4n) { animation-delay: 3s; }
+
+.badge-icon {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.industry-badge:hover .badge-icon {
+    transform: scale(1.3) rotate(10deg);
+}
+
+/* 4. Loading Animation Upgrade */
+.loader-progress {
+    position: relative;
+    overflow: hidden;
+}
+.loader-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* 5. Typography: "Roca Boca" equivalent (Playfair Display) */
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* 6. Work Page Spacing */
+.portfolio-filters {
+    margin-bottom: 4rem;
+}
+
+
+
+/* Fix nav-indicator positioning — covers full link */
+.nav-indicator {
+    top: 0;
+    left: 0;
+    padding: 4px 8px;
+    border-radius: 9999px;
+    background: rgba(14, 165, 233, 0.12) !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Hide nav on application form pages */
+.nav--hidden-on-form { display: none !important; }
+
+/* ======= GLOBAL FORM STYLES ======= */
+.form-group { margin-bottom: 1.75rem; }
+.form-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.form-input {
+    width: 100%;
+    background-color: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    color: white;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    box-sizing: border-box;
+}
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    background: rgba(255,255,255,0.06);
+}
+.form-input::placeholder { color: #475569; }
+textarea.form-input { resize: vertical; min-height: 120px; }
+select.form-input { appearance: none; cursor: pointer; }
+
+.file-upload { position: relative; overflow: hidden; display: block; width: 100%; cursor: pointer; }
+.file-upload input[type=file] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+}
+.file-upload-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 120px;
+    border: 2px dashed rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.02);
+    padding: 2rem;
+    text-align: center;
+    border-radius: 12px;
+    color: #94a3b8;
+    transition: all 0.3s;
+    gap: 0.5rem;
+}
+.file-upload-btn svg {
+    display: block;
+    margin: 0 auto;
+}
+.file-upload:hover .file-upload-btn {
+    border-color: var(--color-brand-primary);
+    background: rgba(14, 165, 233, 0.04);
+    color: white;
+}
+
+/* ======= COOKIE CONSENT ======= */
+.cookie-consent {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9998;
+    background: rgba(15, 22, 41, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 720px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: slideUpFade 0.5s ease-out;
+}
+.cookie-consent p {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+}
+.cookie-consent p a {
+    color: var(--color-brand-primary);
+    text-decoration: underline;
+}
+.cookie-consent-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+.cookie-btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.cookie-btn-accept {
+    background: var(--color-brand-primary);
+    color: white;
+}
+.cookie-btn-accept:hover { opacity: 0.9; }
+.cookie-btn-decline {
+    background: rgba(255,255,255,0.06);
+    color: #94a3b8;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.cookie-btn-decline:hover { background: rgba(255,255,255,0.1); color: #fff; }
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@media (max-width: 600px) {
+    .cookie-consent { flex-direction: column; text-align: center; padding: 1.25rem; }
+}
+
+
+
+
+/* Fix Testimonial Marquee */
+.testimonial-marquee {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    width: max-content;
+    animation: scroll-marquee 40s linear infinite;
+}
+.testimonial-marquee:hover {
+    animation-play-state: paused;
+}
+@keyframes scroll-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 0.75rem)); }
+}
+
+/* Fix Footer CTA Row */
+.footer-cta-row .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    text-align: center;
+}
+@media (min-width: 768px) {
+    .footer-cta-row .container {
+        flex-direction: row;
+        text-align: left;
+    }
+}
+
+/* --- USER REQUESTED FIXES --- */
+/* HERO SPACING & SIZE INCREASES */
+.hero-section {
+  padding-top: 12rem !important;
+  padding-bottom: 5rem !important;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 8vw, 3.5rem) !important;
+  line-height: 1.1 !important;
+}
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: clamp(3.5rem, 5vw, 5rem) !important;
+  }
+}
+.hero-desc {
+  font-size: 1.125rem !important;
+  max-width: 42rem !important;
+  margin-bottom: 3rem !important;
+}
+
+/* CENTER HERO CTAs ON MOBILE */
+.hero-content .flex {
+  align-items: center;
+}
+.hero-content .btn-glass {
+  justify-content: center;
+  text-align: center;
+}
+
+/* FOOTER SPACING & MOBILE RESPONSIVENESS */
+.footer-grid {
+  padding: 80px 0 60px !important;
+  gap: 48px !important;
+}
+/* NEWSLETTER SPACING FIX */
+.footer-newsletter {
+  padding-top: 0;
+  text-align: center;
+}
+.footer-newsletter h4 {
+  margin-bottom: 8px !important;
+}
+.footer-newsletter p {
+  margin-bottom: 16px !important;
+}
+.footer-newsletter form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.footer-newsletter input {
+  margin-top: 0 !important;
+}
+.footer-newsletter button {
+  margin-top: 4px !important;
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 40px !important;
+    padding: 60px 0 40px !important;
+  }
+}
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    text-align: center;
+  }
+  .footer-brand {
+    align-items: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .footer-brand p {
+    text-align: center;
+    margin: 16px auto;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+
+/* WORK FILTERS RESPONSIVENESS */
+.portfolio-filters {
+  flex-wrap: wrap !important;
+  padding: 0 16px;
+  justify-content: center;
+}
+.filter-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ABOUT PAGE RESPONSIVENESS TWEAKS */
+@media (max-width: 768px) {
+  .about-hero-inner {
+    display: flex !important;
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+  }
+  .about-hero-text .eyebrow-tag {
+    margin-left: 0;
+  }
+  .about-stats-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .about-stat {
+    padding: 0 12px !important;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .about-stat-number {
+    font-size: 1.5rem !important;
+  }
+  .about-stat-label {
+    font-size: 10px !important;
+  }
+  .about-stat:first-child {
+    text-align: center !important;
+  }
+  .about-stat:first-child .about-stat-number,
+  .about-stat:first-child .about-stat-label {
+    text-align: center !important;
+  }
+  .about-heading {
+    font-size: 2.5rem !important;
+  }
+  .timeline-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* JOB DETAIL PAGE GRID RESPONSIVENESS */
+.job-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .job-detail-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
 }

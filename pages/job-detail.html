@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application | Zeonify</title>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const roleId = params.get('role');
+
+            const roles = {
+                'frontend': {
+                    title: 'Senior Frontend Engineer',
+                    dept: 'Engineering',
+                    location: 'Remote',
+                    desc: 'Build world-class animated web experiences for our clients. You\'ll own the frontend architecture on our flagship accounts and mentor junior engineers.',
+                    reqs: ['5+ years of React experience', 'Expertise in GSAP and WebGL/Three.js', 'Strong portfolio of animated/interactive web experiences', 'Experience mentoring junior devs']
+                },
+                'marketing': {
+                    title: 'Digital Marketing Manager',
+                    dept: 'Growth',
+                    location: 'London / Remote',
+                    desc: 'Lead multi-channel campaigns for our top-tier brand clients. You\'ll manage paid social, organic, and email with full ownership over performance.',
+                    reqs: ['4+ years managing performance marketing campaigns', 'Deep knowledge of Meta Ads and Google Ads', 'Data-driven with strong analytical skills', 'Client-facing experience']
+                }
+            };
+
+            const data = roles[roleId];
+            if (data) {
+                document.getElementById('job-title').innerText = data.title;
+                document.getElementById('job-dept').innerText = data.dept;
+                document.getElementById('job-location').innerText = data.location;
+                document.getElementById('job-desc').innerText = data.desc;
+                
+                const reqsList = document.getElementById('job-requirements');
+                reqsList.innerHTML = '';
+                data.reqs.forEach(r => {
+                    const li = document.createElement('li');
+                    li.innerText = r;
+                    reqsList.appendChild(li);
+                });
+                
+                // Set hidden input value
+                document.getElementById('applied-role').value = data.title;
+            } else {
+                document.getElementById('job-title').innerText = 'Role Not Found';
+                document.getElementById('job-desc').innerText = 'Please select a valid job opening from our careers page.';
+                document.getElementById('application-form-container').style.display = 'none';
+            }
+
+            // Form submission simulation
+            const form = document.getElementById('job-application-form');
+            if(form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerText;
+                    submitBtn.innerText = 'Submitting...';
+                    submitBtn.disabled = true;
+
+                    // Simulate network request
+                    setTimeout(() => {
+                        document.getElementById('application-form-container').style.display = 'none';
+                        document.getElementById('success-message').style.display = 'block';
+                        form.reset();
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-size: 0.875rem; color: #94a3b8; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-input { width: 100%; bg-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1rem; color: white; transition: border-color 0.2s; background-color: rgba(255,255,255,0.03); }
+        .form-input:focus { outline: none; border-color: var(--color-brand-primary); }
+        .file-upload { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+        .file-upload input[type=file] { position: absolute; font-size: 100px; opacity: 0; right: 0; top: 0; cursor: pointer; }
+        .file-upload-btn { display: block; width: 100%; border: 1px dashed rgba(255,255,255,0.2); background: rgba(255,255,255,0.02); padding: 1.5rem; text-align: center; border-radius: 8px; color: #94a3b8; transition: all 0.2s; }
+        .file-upload:hover .file-upload-btn { border-color: var(--color-brand-primary); background: rgba(255,255,255,0.05); color: white; }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+<nav id="topbar" class="topbar">
+    <div class="container topbar-inner">
+        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
+            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
+            <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
+        </a>
+        <a href="/pages/contact.html" class="btn-cta group">
+            <span>Get Free Consultation</span>
+            <span style="transition: transform 0.3s;" class="group-hover:translate-x-1">→</span>
+        </a>
+    </div>
+</nav>
+
+<!-- UNIFIED NAVBAR -->
+<nav id="navbar" class="main-nav relative nav--hidden-on-form">
+    <div class="nav-indicator absolute" style="background: rgba(14, 165, 233, 0.15); border-radius: 9999px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; z-index: 0;"></div>
+    <div class="nav-links relative z-10">
+        <a href="/index.html" class="nav-link" title="Home">
+            <span class="nav-text">Home</span>
+        </a>
+        <a href="/pages/about.html" class="nav-link" title="About">
+            <span class="nav-text">About</span>
+        </a>
+        <a href="/pages/services.html" class="nav-link" title="Services">
+            <span class="nav-text">Services</span>
+        </a>
+        <a href="/pages/work.html" class="nav-link" title="Work">
+            <span class="nav-text">Work</span>
+        </a>
+        <a href="/pages/careers.html" class="nav-link active" title="Careers">
+            <span class="nav-text">Careers</span>
+        </a>
+        <a href="/pages/contact.html" class="nav-link" title="Contact">
+            <span class="nav-text">Contact</span>
+        </a>
+    </div>
+</nav>
+
+
+    
+    <!-- PAGE CONTENT -->
+    <section class="section-py relative z-10" style="padding-top: 10rem;">
+      <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        
+        <!-- Go Back Button -->
+        <a href="/pages/careers.html" class="btn-ghost fade-up" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 2.5rem; font-size: 14px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Back to Careers
+        </a>
+
+        <div class="mb-12 fade-up">
+            <div class="flex items-center gap-3 mb-4" style="flex-wrap: wrap;">
+                <span id="job-dept" class="badge badge-remote" style="background: rgba(14, 165, 233, 0.1); color: #0ea5e9; border: 1px solid rgba(14, 165, 233, 0.2);">Department</span>
+                <span id="job-location" class="badge badge-remote">Location</span>
+            </div>
+            <h1 id="job-title" class="text-4xl md:text-5xl font-bold mt-2 text-white">Job Title</h1>
+            <p id="job-desc" class="text-lg text-gray-400 mt-6 leading-relaxed" style="max-width: 700px;">Job brief description goes here.</p>
+        </div>
+
+        <!-- Two Column: Form Left, Description Right -->
+        <div class="job-detail-grid fade-up" style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+            
+            <!-- LEFT: Application Form -->
+            <div>
+                <!-- Requirements Card -->
+                <div class="service-card lift-card fade-up" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 class="text-xl font-bold mb-4">Requirements</h2>
+                    <ul id="job-requirements" class="service-features" style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+                        <!-- JS Injected -->
+                    </ul>
+                </div>
+
+                <div id="application-form-container" class="service-card lift-card fade-up" style="padding: 2rem; background: rgba(255,255,255,0.02);">
+                    <h2 class="text-2xl font-bold mb-6">Apply for this role</h2>
+                    <form id="job-application-form">
+                        <input type="hidden" id="applied-role" name="role">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" required class="form-input" placeholder="Jane">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" required class="form-input" placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" required class="form-input" placeholder="jane@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Portfolio / LinkedIn URL *</label>
+                            <input type="url" required class="form-input" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Resume / CV *</label>
+                            <div class="file-upload">
+                                <span class="file-upload-btn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                    Click to upload or drag and drop<br>
+                                    <span style="font-size: 0.8rem; opacity: 0.7;">PDF, DOC, DOCX (Max 5MB)</span>
+                                </span>
+                                <input type="file" required accept=".pdf,.doc,.docx">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Additional Information (Optional)</label>
+                            <textarea class="form-input" rows="4" placeholder="Anything else we should know?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full mt-4" style="justify-content: center; text-align: center; display: block; width: 100%;">Submit Application</button>
+                    </form>
+                </div>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="success-message" class="service-card lift-card fade-up text-center" style="display: none; padding: 4rem 2.5rem; border-color: rgba(16, 185, 129, 0.3);">
+                    <div style="width: 64px; height: 64px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4">Application Received!</h2>
+                    <p class="text-gray-400 text-lg mb-8">Thank you for applying. Our hiring team will review your application and get back to you soon.</p>
+                    <a href="/pages/careers.html" class="btn-ghost">← Back to Careers</a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Extended Job Description -->
+            <div>
+                <div class="service-card lift-card fade-up" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 class="text-xl font-bold mb-4" style="color: #00C2FF;">About the Role</h2>
+                    <p class="text-gray-400 leading-relaxed" style="font-size: 15px;">We are looking for a highly motivated individual to join our growing team. In this role, you will work closely with cross-functional teams to drive key initiatives and deliver outstanding results for our clients worldwide.</p>
+                </div>
+
+                <div class="service-card lift-card fade-up" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 class="text-xl font-bold mb-4">Key Responsibilities</h2>
+                    <ul class="service-features" style="display: flex; flex-direction: column; gap: 12px;">
+                        <li>Lead end-to-end project execution from strategy to delivery</li>
+                        <li>Collaborate with design, engineering, and marketing teams</li>
+                        <li>Present insights and progress reports to stakeholders</li>
+                        <li>Identify growth opportunities and optimize existing workflows</li>
+                        <li>Mentor junior team members and contribute to team culture</li>
+                    </ul>
+                </div>
+
+                <div class="service-card lift-card fade-up" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 class="text-xl font-bold mb-4">What We Offer</h2>
+                    <ul class="service-features" style="display: flex; flex-direction: column; gap: 12px;">
+                        <li>Competitive salary with performance bonuses</li>
+                        <li>Flexible remote-first work culture</li>
+                        <li>Learning & development budget</li>
+                        <li>Health & wellness benefits</li>
+                        <li>Opportunity to work with global brands</li>
+                    </ul>
+                </div>
+
+                <div class="service-card lift-card fade-up" style="padding: 2rem; background: linear-gradient(135deg, rgba(0,194,255,0.06), rgba(99,102,241,0.06)); border-color: rgba(0,194,255,0.15);">
+                    <h2 class="text-xl font-bold mb-3">Our Culture</h2>
+                    <p class="text-gray-400 leading-relaxed" style="font-size: 14px;">At Zeonify, we believe in building a team that's obsessed with impact. We move fast, ship often, and celebrate wins together. If you thrive in a high-energy, results-driven environment — you'll feel right at home.</p>
+                </div>
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Strip -->
+    <div class="footer-cta-row bg-white/5 border-b border-white/10 py-24 mb-20 relative mt-10">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-primary/10 to-brand-secondary/10 pointer-events-none"></div>
+        <div class="container relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Ready to build your digital presence?</h3>
+                <p class="text-gray-400">Let's craft an experience that sets you apart from the competition.</p>
+            </div>
+            <a href="/pages/contact.html" class="btn-primary shrink-0 whitespace-nowrap">Start a Project</a>
+        </div>
+    </div>
+
+    <!-- Full Footer -->
+    <footer class="footer relative z-10 overflow-hidden" style="margin-top: 4rem;">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <img src="/new_logo.png" alt="Zeonify" style="width: 2.5rem;" class="logo-white-bg">
+                    <span class="logo-text" style="font-size: 1.25rem; color: #fff;">Zeonify Global</span>
+                </a>
+                <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="/pages/service-detail.html?id=brand">Brand Strategy</a>
+                <a href="/pages/service-detail.html?id=web">Web Development</a>
+                <a href="/pages/service-detail.html?id=seo">SEO & Performance</a>
+                <a href="/pages/service-detail.html?id=social">Social Media</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/pages/about.html">About Us</a>
+                <a href="/pages/work.html">Our Work</a>
+                <a href="/pages/careers.html">Careers</a>
+                <a href="/pages/contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="#">Blog</a>
+                <a href="/pages/work.html">Case Studies</a>
+                <a href="/pages/contact.html">Support</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Zeonify. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="/pages/privacy.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+                <a href="/pages/terms.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+                <a href="/pages/cookie.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

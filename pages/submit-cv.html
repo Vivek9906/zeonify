@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit CV | Zeonify</title>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Form submission simulation
+            const form = document.getElementById('cv-submission-form');
+            if(form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerText;
+                    submitBtn.innerText = 'Submitting...';
+                    submitBtn.disabled = true;
+
+                    // Simulate network request
+                    setTimeout(() => {
+                        document.getElementById('cv-form-container').style.display = 'none';
+                        document.getElementById('success-message').style.display = 'block';
+                        form.reset();
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-size: 0.875rem; color: #94a3b8; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-input { width: 100%; bg-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1rem; color: white; transition: border-color 0.2s; background-color: rgba(255,255,255,0.03); }
+        .form-input:focus { outline: none; border-color: var(--color-brand-primary); }
+        .file-upload { position: relative; overflow: hidden; display: inline-block; width: 100%; }
+        .file-upload input[type=file] { position: absolute; font-size: 100px; opacity: 0; right: 0; top: 0; cursor: pointer; }
+        .file-upload-btn { display: block; width: 100%; border: 1px dashed rgba(255,255,255,0.2); background: rgba(255,255,255,0.02); padding: 1.5rem; text-align: center; border-radius: 8px; color: #94a3b8; transition: all 0.2s; }
+        .file-upload:hover .file-upload-btn { border-color: var(--color-brand-primary); background: rgba(255,255,255,0.05); color: white; }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+<nav id="topbar" class="topbar">
+    <div class="container topbar-inner">
+        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
+            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
+            <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
+        </a>
+        <a href="/pages/contact.html" class="btn-cta group">
+            <span>Get Free Consultation</span>
+            <span style="transition: transform 0.3s;" class="group-hover:translate-x-1">→</span>
+        </a>
+    </div>
+</nav>
+
+<!-- UNIFIED NAVBAR -->
+<nav id="navbar" class="main-nav relative nav--hidden-on-form">
+    <div class="nav-indicator absolute" style="background: rgba(14, 165, 233, 0.15); border-radius: 9999px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; z-index: 0;"></div>
+    <div class="nav-links relative z-10">
+        <a href="/index.html" class="nav-link" title="Home">
+            <span class="nav-text">Home</span>
+        </a>
+        <a href="/pages/about.html" class="nav-link" title="About">
+            <span class="nav-text">About</span>
+        </a>
+        <a href="/pages/services.html" class="nav-link" title="Services">
+            <span class="nav-text">Services</span>
+        </a>
+        <a href="/pages/work.html" class="nav-link" title="Work">
+            <span class="nav-text">Work</span>
+        </a>
+        <a href="/pages/careers.html" class="nav-link active" title="Careers">
+            <span class="nav-text">Careers</span>
+        </a>
+        <a href="/pages/contact.html" class="nav-link" title="Contact">
+            <span class="nav-text">Contact</span>
+        </a>
+    </div>
+</nav>
+
+    
+    <!-- PAGE CONTENT -->
+    <section class="section-py relative z-10" style="padding-top: 10rem;">
+      <div class="container max-w-3xl mx-auto">
+        
+        <div class="text-center mb-12 fade-up">
+            <h1 class="text-4xl md:text-5xl font-bold mt-2 text-white">General Application</h1>
+            <p class="text-lg text-gray-400 mt-4 leading-relaxed">Don't see a role that fits? Upload your CV and we'll keep you in mind for future openings.</p>
+        </div>
+
+        <div class="service-grid" style="grid-template-columns: 1fr; max-width: 100%;">
+            <!-- Application Form -->
+            <div id="cv-form-container" class="service-card lift-card fade-up" style="padding: 2.5rem; background: rgba(255,255,255,0.02);">
+                <form id="cv-submission-form">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="form-group">
+                            <label class="form-label">First Name *</label>
+                            <input type="text" required class="form-input" placeholder="Jane">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name *</label>
+                            <input type="text" required class="form-input" placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" required class="form-input" placeholder="jane@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Area of Expertise *</label>
+                        <select required class="form-input" style="appearance: none;">
+                            <option value="" disabled selected>Select an area</option>
+                            <option value="engineering">Engineering / Tech</option>
+                            <option value="marketing">Marketing / Growth</option>
+                            <option value="design">Design / Creative</option>
+                            <option value="sales">Sales / Partnerships</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Portfolio / LinkedIn URL (Optional)</label>
+                        <input type="url" class="form-input" placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Resume / CV *</label>
+                        <div class="file-upload">
+                            <span class="file-upload-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 10px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Click to upload or drag and drop<br>
+                                <span style="font-size: 0.8rem; opacity: 0.7;">PDF, DOC, DOCX (Max 5MB)</span>
+                            </span>
+                            <input type="file" required accept=".pdf,.doc,.docx">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full mt-4" style="justify-content: center;">Submit CV</button>
+                </form>
+            </div>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="success-message" class="service-card lift-card fade-up text-center" style="display: none; padding: 4rem 2.5rem; border-color: rgba(16, 185, 129, 0.3);">
+                <div style="width: 64px; height: 64px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">CV Submitted Successfully!</h2>
+                <p class="text-gray-400 text-lg mb-8">We have received your resume. If there's any opening that matches your profile, you will receive a message from us.</p>
+                <a href="/pages/careers.html" class="btn-ghost">← Back to Careers</a>
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Strip -->
+    <div class="footer-cta-row bg-white/5 border-b border-white/10 py-24 mb-20 relative mt-10">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-primary/10 to-brand-secondary/10 pointer-events-none"></div>
+        <div class="container relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Ready to build your digital presence?</h3>
+                <p class="text-gray-400">Let's craft an experience that sets you apart from the competition.</p>
+            </div>
+            <a href="/pages/contact.html" class="btn-primary shrink-0 whitespace-nowrap">Start a Project</a>
+        </div>
+    </div>
+
+    <!-- Full Footer -->
+    <footer class="footer relative z-10 overflow-hidden" style="margin-top: 4rem;">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <img src="/new_logo.png" alt="Zeonify" style="width: 2.5rem;" class="logo-white-bg">
+                    <span class="logo-text" style="font-size: 1.25rem; color: #fff;">Zeonify Global</span>
+                </a>
+                <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="/pages/service-detail.html?id=brand">Brand Strategy</a>
+                <a href="/pages/service-detail.html?id=web">Web Development</a>
+                <a href="/pages/service-detail.html?id=seo">SEO & Performance</a>
+                <a href="/pages/service-detail.html?id=social">Social Media</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="/pages/about.html">About Us</a>
+                <a href="/pages/work.html">Our Work</a>
+                <a href="/pages/careers.html">Careers</a>
+                <a href="/pages/contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="#">Blog</a>
+                <a href="/pages/work.html">Case Studies</a>
+                <a href="/pages/contact.html">Support</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Zeonify. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="/pages/privacy.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+                <a href="/pages/terms.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+                <a href="/pages/cookie.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
