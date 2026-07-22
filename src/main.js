@@ -7,6 +7,9 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons();
+  }
 
   // Initial Load Animation (Hero)
   const heroTl = gsap.timeline();
@@ -31,20 +34,34 @@ document.addEventListener('DOMContentLoaded', () => {
       ease: 'power2.out'
     }, '-=1');
 
-  // Features Section
-  gsap.utils.toArray('.feature-card').forEach((card, i) => {
-    gsap.from(card, {
-      scrollTrigger: {
-        trigger: card,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 50,
-      opacity: 0,
-      duration: 0.8,
-      delay: i * 0.1,
-      ease: 'power2.out'
-    })
+  // Core Digital Services Animation
+  gsap.from('#core-services .glass-card', {
+    scrollTrigger: {
+      trigger: '#core-services',
+      start: 'top 75%',
+      toggleActions: 'play none none reverse'
+    },
+    y: 100,
+    opacity: 0,
+    duration: 1.2,
+    stagger: 0.15,
+    ease: 'power4.out',
+    transformOrigin: 'bottom center',
+    rotationX: 15
+  });
+
+  // Industries Section
+  gsap.from('#industries .industry-card', {
+    scrollTrigger: {
+      trigger: '#industries',
+      start: 'top 80%',
+      toggleActions: 'play none none reverse'
+    },
+    y: 50,
+    opacity: 0,
+    duration: 0.8,
+    delay: (i) => i * 0.05,
+    ease: 'power2.out'
   });
 
   // How It Works Steps
@@ -106,71 +123,208 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // NEW ANIMATIONS - Fade Up
+  // NEW ANIMATIONS - Fade Up (Reliability Patched)
   const fadeEls = document.querySelectorAll('.fade-up');
-  const fadeObserver = new IntersectionObserver((entries) => {
+  const fadeObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(e => { 
       if(e.isIntersecting) {
         e.target.classList.add('visible');
-        // Optional: unobserve after animating once
-        // fadeObserver.unobserve(e.target);
+        e.target.classList.remove('js-hidden');
+        observer.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  fadeEls.forEach(el => fadeObserver.observe(el));
+  }, { threshold: 0, rootMargin: '0px 0px -50px 0px' });
+  
+  fadeEls.forEach(el => {
+    // Check if element is already in viewport on load/mount
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 50 && rect.bottom > 0) {
+      el.classList.add('visible');
+    } else {
+      el.classList.add('js-hidden');
+      fadeObserver.observe(el);
+    }
+  });
 
-  // NEW ANIMATIONS - Stat Counters
+  // NEW ANIMATIONS - Stat Counters (Reliability Patched)
   function animateCounter(el) {
+    if (el.dataset.animated) return; // Prevent double trigger
+    el.dataset.animated = "true";
     const target = parseInt(el.dataset.target);
     if(isNaN(target)) return;
     const suffix = el.dataset.suffix || '';
     let current = 0;
-    const step = target / 60; // Assumes 60fps, 1 second duration
+    const step = Math.max(target / 60, 1); // Ensure it makes progress
     const timer = setInterval(() => {
       current = Math.min(current + step, target);
       el.textContent = Math.floor(current) + suffix;
       if (current >= target) clearInterval(timer);
     }, 16);
   }
-  const statObserver = new IntersectionObserver((entries) => {
+  
+  const statObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(e => { 
       if(e.isIntersecting) {
         animateCounter(e.target); 
-        statObserver.unobserve(e.target); // Run once
+        observer.unobserve(e.target); // Run once
       }
     });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-target]').forEach(el => statObserver.observe(el));
+  }, { threshold: 0 }); // Reduced threshold so it always fires
+  
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      animateCounter(el);
+    } else {
+      statObserver.observe(el);
+    }
+  });
   
   // --- ZEONIFY OVERHAUL: NEW JS --- //
 
   // Task 11: Loading Animation
   const loader = document.getElementById('page-loader');
   if (loader) {
+    const startTime = Date.now();
     const hideLoader = () => {
-      loader.classList.add('loader--hidden');
-      setTimeout(() => loader.remove(), 500);
+      const elapsed = Date.now() - startTime;
+      const delay = Math.max(0, 3200 - elapsed);
+      setTimeout(() => {
+        loader.classList.add('loader--hidden');
+        setTimeout(() => loader.remove(), 500);
+      }, delay);
     };
-    window.addEventListener('load', hideLoader);
-    setTimeout(hideLoader, 1200);
+
+    if (document.readyState === 'complete') {
+      hideLoader();
+    } else {
+      window.addEventListener('load', hideLoader);
+      // Fallback in case load hangs
+      setTimeout(hideLoader, 10000);
+    }
   }
 
-  // Task 8: Footer Scroll Animation + Nav Auto-Hide
+  // Hide Floating Nav completely on Project Details page
+  if (window.location.pathname.includes('work-detail.html')) {
+    const topbar = document.getElementById('topbar');
+    const navbar = document.getElementById('navbar');
+    if (topbar) topbar.style.display = 'none';
+    if (navbar) navbar.style.display = 'none';
+  }
+
+  // Mega Menu Toggle Logic - display based
+  const servicesNavLink = document.getElementById('services-nav-link');
+  const megaMenu = document.getElementById('mega-menu');
+  if (servicesNavLink && megaMenu) {
+      let menuOpen = false;
+
+      const showMenu = () => {
+          megaMenu.style.display = 'block';
+          menuOpen = true;
+      };
+      const hideMenu = () => {
+          megaMenu.style.display = 'none';
+          menuOpen = false;
+      };
+
+      // Click to toggle
+      servicesNavLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (menuOpen) hideMenu(); else showMenu();
+      });
+
+      // Hover: show on mouseenter
+      const navItem = servicesNavLink.closest('.nav-item');
+      if (navItem) {
+          navItem.addEventListener('mouseenter', showMenu);
+          navItem.addEventListener('mouseleave', (e) => {
+              // Only hide if not moving to mega menu
+              if (!megaMenu.contains(e.relatedTarget)) hideMenu();
+          });
+          megaMenu.addEventListener('mouseleave', (e) => {
+              if (!navItem.contains(e.relatedTarget)) hideMenu();
+          });
+      }
+
+      // Click outside to close
+      document.addEventListener('click', (e) => {
+          if (navItem && !navItem.contains(e.target)) hideMenu();
+      });
+  }
+
+  // Hide topbar CTA on contact page
+  const ctaBtn = document.querySelector('.topbar .btn-cta');
+  if (ctaBtn && window.location.pathname.includes('contact')) {
+      ctaBtn.style.display = 'none';
+  }
+
+  // Portfolio Categorization Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterItems = document.querySelectorAll('.filter-item');
+  if (filterBtns.length > 0 && filterItems.length > 0) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterValue = btn.getAttribute('data-filter');
+        filterItems.forEach(item => {
+          if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+            item.style.display = 'flex';
+            setTimeout(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            }, 50);
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 300); // Wait for transition
+          }
+        });
+      });
+    });
+  }
+
+  // Footer visibility → hide floating nav pill with inline styles (avoids CSS specificity conflicts)
   const footer = document.querySelector('.footer');
   const topbar = document.getElementById('topbar');
   const navbar = document.getElementById('navbar');
   if (footer && navbar) {
+    // Set up smooth transition directly on the element
+    navbar.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease';
+
     const footerObserver = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
-          if (topbar) topbar.classList.add('nav--hidden');
-          navbar.classList.add('nav--hidden');
+          // Hide floating nav pill by sliding it down off-screen
+          navbar.style.transform = 'translateX(-50%) translateY(120px)';
+          navbar.style.opacity = '0';
+          navbar.style.pointerEvents = 'none';
+          // Hide topbar too
+          if (topbar) {
+            topbar.style.transition = 'transform 0.4s ease, opacity 0.4s ease';
+            topbar.style.transform = 'translateY(-20px)';
+            topbar.style.opacity = '0';
+            topbar.style.pointerEvents = 'none';
+          }
         } else {
-          if (topbar) topbar.classList.remove('nav--hidden');
-          navbar.classList.remove('nav--hidden');
+          // Show floating nav pill
+          navbar.style.transform = 'translateX(-50%) translateY(0)';
+          navbar.style.opacity = '1';
+          navbar.style.pointerEvents = '';
+          // Show topbar
+          if (topbar) {
+            topbar.style.transform = '';
+            topbar.style.opacity = '';
+            topbar.style.pointerEvents = '';
+          }
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0 });
     footerObserver.observe(footer);
   }
 
@@ -204,6 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     let activeLink = Array.from(navLinks).find(l => {
       const href = l.getAttribute('href');
+      if (currentPath.includes('/services') && l.id === 'services-nav-link') return true;
       return currentPath.endsWith(href) || (href === '/index.html' && currentPath === '/');
     }) || navLinks[0];
     
@@ -254,4 +409,10 @@ document.addEventListener('DOMContentLoaded', () => {
 setTimeout(() => {
   document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
 }, 800);
+
+
+
+
+  
+
 });

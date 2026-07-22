@@ -1,0 +1,1010 @@
+{
+  "website-development": {
+    "title": "Website Development",
+    "desc": "We engineer highly scalable and secure website development solutions that power modern businesses. Our technical foundations ensure lightning-fast load times and seamless operations.",
+    "methodology": "Our approach to website development combines cutting-edge tech stacks with robust architectural patterns to build systems that scale gracefully.",
+    "whyUs": [
+      {
+        "title": "Technical Excellence",
+        "desc": "Our engineers are experts in modern frameworks and scalable cloud architectures."
+      },
+      {
+        "title": "Security First",
+        "desc": "Rigorous testing and compliance standards are built into our CI/CD pipelines."
+      },
+      {
+        "title": "Future-Proofed",
+        "desc": "We build with modularity in mind, ensuring your software can adapt to future needs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What technologies do you use for Website Development?",
+        "a": "We utilize modern stacks like React, Next.js, Node.js, and serverless architectures tailored to your specific requirements."
+      },
+      {
+        "q": "Do you provide ongoing support?",
+        "a": "Yes, we offer comprehensive SLA-backed maintenance and monitoring post-launch."
+      }
+    ],
+    "deliverables": [
+      "Architecture Design",
+      "Custom Coding",
+      "API Integration",
+      "Automated Testing",
+      "Deployment & CI/CD"
+    ],
+    "caseStudy": {
+      "id": "saas",
+      "name": "Orbit Media (SaaS)"
+    },
+    "metaTitle": "Website Development Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer highly scalable and secure website development solutions that power modern businesses. Our technical foundations ensure lightning-fast load ..."
+  },
+  "web-app-development": {
+    "title": "Web App Development",
+    "desc": "We engineer highly scalable and secure web app development solutions that power modern businesses. Our technical foundations ensure lightning-fast load times and seamless operations.",
+    "methodology": "Our approach to web app development combines cutting-edge tech stacks with robust architectural patterns to build systems that scale gracefully.",
+    "whyUs": [
+      {
+        "title": "Technical Excellence",
+        "desc": "Our engineers are experts in modern frameworks and scalable cloud architectures."
+      },
+      {
+        "title": "Security First",
+        "desc": "Rigorous testing and compliance standards are built into our CI/CD pipelines."
+      },
+      {
+        "title": "Future-Proofed",
+        "desc": "We build with modularity in mind, ensuring your software can adapt to future needs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What technologies do you use for Web App Development?",
+        "a": "We utilize modern stacks like React, Next.js, Node.js, and serverless architectures tailored to your specific requirements."
+      },
+      {
+        "q": "Do you provide ongoing support?",
+        "a": "Yes, we offer comprehensive SLA-backed maintenance and monitoring post-launch."
+      }
+    ],
+    "deliverables": [
+      "Architecture Design",
+      "Custom Coding",
+      "API Integration",
+      "Automated Testing",
+      "Deployment & CI/CD"
+    ],
+    "caseStudy": {
+      "id": "saas",
+      "name": "Orbit Media (SaaS)"
+    },
+    "metaTitle": "Web App Development Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer highly scalable and secure web app development solutions that power modern businesses. Our technical foundations ensure lightning-fast load ..."
+  },
+  "ecommerce-development": {
+    "title": "Ecommerce Development",
+    "desc": "We engineer highly scalable and secure ecommerce development solutions that power modern businesses. Our technical foundations ensure lightning-fast load times and seamless operations.",
+    "methodology": "Our approach to ecommerce development combines cutting-edge tech stacks with robust architectural patterns to build systems that scale gracefully.",
+    "whyUs": [
+      {
+        "title": "Technical Excellence",
+        "desc": "Our engineers are experts in modern frameworks and scalable cloud architectures."
+      },
+      {
+        "title": "Security First",
+        "desc": "Rigorous testing and compliance standards are built into our CI/CD pipelines."
+      },
+      {
+        "title": "Future-Proofed",
+        "desc": "We build with modularity in mind, ensuring your software can adapt to future needs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What technologies do you use for Ecommerce Development?",
+        "a": "We utilize modern stacks like React, Next.js, Node.js, and serverless architectures tailored to your specific requirements."
+      },
+      {
+        "q": "Do you provide ongoing support?",
+        "a": "Yes, we offer comprehensive SLA-backed maintenance and monitoring post-launch."
+      }
+    ],
+    "deliverables": [
+      "Architecture Design",
+      "Custom Coding",
+      "API Integration",
+      "Automated Testing",
+      "Deployment & CI/CD"
+    ],
+    "caseStudy": {
+      "id": "saas",
+      "name": "Orbit Media (SaaS)"
+    },
+    "metaTitle": "Ecommerce Development Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer highly scalable and secure ecommerce development solutions that power modern businesses. Our technical foundations ensure lightning-fast loa..."
+  },
+  "cms-development": {
+    "title": "Cms Development",
+    "desc": "We engineer highly scalable and secure cms development solutions that power modern businesses. Our technical foundations ensure lightning-fast load times and seamless operations.",
+    "methodology": "Our approach to cms development combines cutting-edge tech stacks with robust architectural patterns to build systems that scale gracefully.",
+    "whyUs": [
+      {
+        "title": "Technical Excellence",
+        "desc": "Our engineers are experts in modern frameworks and scalable cloud architectures."
+      },
+      {
+        "title": "Security First",
+        "desc": "Rigorous testing and compliance standards are built into our CI/CD pipelines."
+      },
+      {
+        "title": "Future-Proofed",
+        "desc": "We build with modularity in mind, ensuring your software can adapt to future needs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What technologies do you use for Cms Development?",
+        "a": "We utilize modern stacks like React, Next.js, Node.js, and serverless architectures tailored to your specific requirements."
+      },
+      {
+        "q": "Do you provide ongoing support?",
+        "a": "Yes, we offer comprehensive SLA-backed maintenance and monitoring post-launch."
+      }
+    ],
+    "deliverables": [
+      "Architecture Design",
+      "Custom Coding",
+      "API Integration",
+      "Automated Testing",
+      "Deployment & CI/CD"
+    ],
+    "caseStudy": {
+      "id": "saas",
+      "name": "Orbit Media (SaaS)"
+    },
+    "metaTitle": "Cms Development Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer highly scalable and secure cms development solutions that power modern businesses. Our technical foundations ensure lightning-fast load time..."
+  },
+  "api-integration": {
+    "title": "Api Integration",
+    "desc": "We engineer highly scalable and secure api integration solutions that power modern businesses. Our technical foundations ensure lightning-fast load times and seamless operations.",
+    "methodology": "Our approach to api integration combines cutting-edge tech stacks with robust architectural patterns to build systems that scale gracefully.",
+    "whyUs": [
+      {
+        "title": "Technical Excellence",
+        "desc": "Our engineers are experts in modern frameworks and scalable cloud architectures."
+      },
+      {
+        "title": "Security First",
+        "desc": "Rigorous testing and compliance standards are built into our CI/CD pipelines."
+      },
+      {
+        "title": "Future-Proofed",
+        "desc": "We build with modularity in mind, ensuring your software can adapt to future needs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What technologies do you use for Api Integration?",
+        "a": "We utilize modern stacks like React, Next.js, Node.js, and serverless architectures tailored to your specific requirements."
+      },
+      {
+        "q": "Do you provide ongoing support?",
+        "a": "Yes, we offer comprehensive SLA-backed maintenance and monitoring post-launch."
+      }
+    ],
+    "deliverables": [
+      "Architecture Design",
+      "Custom Coding",
+      "API Integration",
+      "Automated Testing",
+      "Deployment & CI/CD"
+    ],
+    "caseStudy": {
+      "id": "saas",
+      "name": "Orbit Media (SaaS)"
+    },
+    "metaTitle": "Api Integration Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer highly scalable and secure api integration solutions that power modern businesses. Our technical foundations ensure lightning-fast load time..."
+  },
+  "ui-ux-design": {
+    "title": "Ui Ux Design",
+    "desc": "We craft stunning, user-centric ui ux design that captivates your audience and elevates your brand identity in a crowded market.",
+    "methodology": "Our ui ux design process is deeply rooted in user psychology and visual storytelling, ensuring every pixel serves a purpose.",
+    "whyUs": [
+      {
+        "title": "Aesthetic Brilliance",
+        "desc": "Award-winning designers who understand modern visual trends."
+      },
+      {
+        "title": "User-Centric",
+        "desc": "We design for the end-user, drastically reducing friction and increasing engagement."
+      },
+      {
+        "title": "Brand Cohesion",
+        "desc": "Consistent visual language across all touchpoints."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many revisions are included in Ui Ux Design?",
+        "a": "We typically include 3 rounds of major revisions to ensure the final output perfectly matches your vision."
+      },
+      {
+        "q": "Do you provide the source files?",
+        "a": "Absolutely, all final deliverables include organized source files (Figma, AI, etc.)."
+      }
+    ],
+    "deliverables": [
+      "Visual Concepting",
+      "Wireframing & Prototyping",
+      "Design Systems",
+      "Brand Guidelines",
+      "Asset Delivery"
+    ],
+    "caseStudy": {
+      "id": "eco",
+      "name": "Eco (Branding)"
+    },
+    "metaTitle": "Ui Ux Design Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We craft stunning, user-centric ui ux design that captivates your audience and elevates your brand identity in a crowded market."
+  },
+  "graphic-design": {
+    "title": "Graphic Design",
+    "desc": "We craft stunning, user-centric graphic design that captivates your audience and elevates your brand identity in a crowded market.",
+    "methodology": "Our graphic design process is deeply rooted in user psychology and visual storytelling, ensuring every pixel serves a purpose.",
+    "whyUs": [
+      {
+        "title": "Aesthetic Brilliance",
+        "desc": "Award-winning designers who understand modern visual trends."
+      },
+      {
+        "title": "User-Centric",
+        "desc": "We design for the end-user, drastically reducing friction and increasing engagement."
+      },
+      {
+        "title": "Brand Cohesion",
+        "desc": "Consistent visual language across all touchpoints."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many revisions are included in Graphic Design?",
+        "a": "We typically include 3 rounds of major revisions to ensure the final output perfectly matches your vision."
+      },
+      {
+        "q": "Do you provide the source files?",
+        "a": "Absolutely, all final deliverables include organized source files (Figma, AI, etc.)."
+      }
+    ],
+    "deliverables": [
+      "Visual Concepting",
+      "Wireframing & Prototyping",
+      "Design Systems",
+      "Brand Guidelines",
+      "Asset Delivery"
+    ],
+    "caseStudy": {
+      "id": "eco",
+      "name": "Eco (Branding)"
+    },
+    "metaTitle": "Graphic Design Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We craft stunning, user-centric graphic design that captivates your audience and elevates your brand identity in a crowded market."
+  },
+  "branding-identity": {
+    "title": "Branding Identity",
+    "desc": "We craft stunning, user-centric branding identity that captivates your audience and elevates your brand identity in a crowded market.",
+    "methodology": "Our branding identity process is deeply rooted in user psychology and visual storytelling, ensuring every pixel serves a purpose.",
+    "whyUs": [
+      {
+        "title": "Aesthetic Brilliance",
+        "desc": "Award-winning designers who understand modern visual trends."
+      },
+      {
+        "title": "User-Centric",
+        "desc": "We design for the end-user, drastically reducing friction and increasing engagement."
+      },
+      {
+        "title": "Brand Cohesion",
+        "desc": "Consistent visual language across all touchpoints."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many revisions are included in Branding Identity?",
+        "a": "We typically include 3 rounds of major revisions to ensure the final output perfectly matches your vision."
+      },
+      {
+        "q": "Do you provide the source files?",
+        "a": "Absolutely, all final deliverables include organized source files (Figma, AI, etc.)."
+      }
+    ],
+    "deliverables": [
+      "Visual Concepting",
+      "Wireframing & Prototyping",
+      "Design Systems",
+      "Brand Guidelines",
+      "Asset Delivery"
+    ],
+    "caseStudy": {
+      "id": "eco",
+      "name": "Eco (Branding)"
+    },
+    "metaTitle": "Branding Identity Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We craft stunning, user-centric branding identity that captivates your audience and elevates your brand identity in a crowded market."
+  },
+  "motion-graphics": {
+    "title": "Motion Graphics",
+    "desc": "We craft stunning, user-centric motion graphics that captivates your audience and elevates your brand identity in a crowded market.",
+    "methodology": "Our motion graphics process is deeply rooted in user psychology and visual storytelling, ensuring every pixel serves a purpose.",
+    "whyUs": [
+      {
+        "title": "Aesthetic Brilliance",
+        "desc": "Award-winning designers who understand modern visual trends."
+      },
+      {
+        "title": "User-Centric",
+        "desc": "We design for the end-user, drastically reducing friction and increasing engagement."
+      },
+      {
+        "title": "Brand Cohesion",
+        "desc": "Consistent visual language across all touchpoints."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many revisions are included in Motion Graphics?",
+        "a": "We typically include 3 rounds of major revisions to ensure the final output perfectly matches your vision."
+      },
+      {
+        "q": "Do you provide the source files?",
+        "a": "Absolutely, all final deliverables include organized source files (Figma, AI, etc.)."
+      }
+    ],
+    "deliverables": [
+      "Visual Concepting",
+      "Wireframing & Prototyping",
+      "Design Systems",
+      "Brand Guidelines",
+      "Asset Delivery"
+    ],
+    "caseStudy": {
+      "id": "eco",
+      "name": "Eco (Branding)"
+    },
+    "metaTitle": "Motion Graphics Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We craft stunning, user-centric motion graphics that captivates your audience and elevates your brand identity in a crowded market."
+  },
+  "seo-optimization": {
+    "title": "Seo Optimization",
+    "desc": "We engineer data-driven seo optimization campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our seo optimization strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Seo Optimization?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Seo Optimization Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven seo optimization campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "local-seo": {
+    "title": "Local Seo",
+    "desc": "We engineer data-driven local seo campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our local seo strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Local Seo?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Local Seo Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven local seo campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "technical-seo": {
+    "title": "Technical Seo",
+    "desc": "We engineer data-driven technical seo campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our technical seo strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Technical Seo?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Technical Seo Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven technical seo campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "social-media-marketing": {
+    "title": "Social Media Marketing",
+    "desc": "We engineer data-driven social media marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our social media marketing strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Social Media Marketing?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Social Media Marketing Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven social media marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "social-media-management": {
+    "title": "Social Media Management",
+    "desc": "Transform your business with our elite social media management services. We leverage industry insights to drive strategic growth and operational efficiency.",
+    "methodology": "Our social media management framework provides actionable roadmaps that bridge the gap between your current state and your ambitious goals.",
+    "whyUs": [
+      {
+        "title": "Industry Veterans",
+        "desc": "Our strategists have decades of experience scaling enterprise companies."
+      },
+      {
+        "title": "Actionable Insights",
+        "desc": "We provide execution-ready plans, not just high-level theory."
+      },
+      {
+        "title": "Holistic Approach",
+        "desc": "We analyze your entire business ecosystem to find hidden leverage points."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the typical engagement length for Social Media Management?",
+        "a": "Strategic engagements usually begin with a 4-8 week deep dive, followed by ongoing advisory retainers."
+      },
+      {
+        "q": "Who will I be working with?",
+        "a": "You will be partnered directly with senior strategists, never handed off to junior associates."
+      }
+    ],
+    "deliverables": [
+      "Strategic Audit",
+      "Growth Roadmap",
+      "Resource Allocation",
+      "KPI Definition",
+      "Execution Advisory"
+    ],
+    "caseStudy": {
+      "id": "b2b",
+      "name": "Vertex Labs (B2B Strategy)"
+    },
+    "metaTitle": "Social Media Management Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "Transform your business with our elite social media management services. We leverage industry insights to drive strategic growth and operational efficie..."
+  },
+  "ppc-management": {
+    "title": "Ppc Management",
+    "desc": "Transform your business with our elite ppc management services. We leverage industry insights to drive strategic growth and operational efficiency.",
+    "methodology": "Our ppc management framework provides actionable roadmaps that bridge the gap between your current state and your ambitious goals.",
+    "whyUs": [
+      {
+        "title": "Industry Veterans",
+        "desc": "Our strategists have decades of experience scaling enterprise companies."
+      },
+      {
+        "title": "Actionable Insights",
+        "desc": "We provide execution-ready plans, not just high-level theory."
+      },
+      {
+        "title": "Holistic Approach",
+        "desc": "We analyze your entire business ecosystem to find hidden leverage points."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the typical engagement length for Ppc Management?",
+        "a": "Strategic engagements usually begin with a 4-8 week deep dive, followed by ongoing advisory retainers."
+      },
+      {
+        "q": "Who will I be working with?",
+        "a": "You will be partnered directly with senior strategists, never handed off to junior associates."
+      }
+    ],
+    "deliverables": [
+      "Strategic Audit",
+      "Growth Roadmap",
+      "Resource Allocation",
+      "KPI Definition",
+      "Execution Advisory"
+    ],
+    "caseStudy": {
+      "id": "b2b",
+      "name": "Vertex Labs (B2B Strategy)"
+    },
+    "metaTitle": "Ppc Management Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "Transform your business with our elite ppc management services. We leverage industry insights to drive strategic growth and operational efficiency."
+  },
+  "content-marketing": {
+    "title": "Content Marketing",
+    "desc": "We engineer data-driven content marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our content marketing strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Content Marketing?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Content Marketing Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven content marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "email-marketing": {
+    "title": "Email Marketing",
+    "desc": "We engineer data-driven email marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our email marketing strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Email Marketing?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Email Marketing Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven email marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "conversion-rate-optimization": {
+    "title": "Conversion Rate Optimization",
+    "desc": "We engineer data-driven conversion rate optimization campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our conversion rate optimization strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Conversion Rate Optimization?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Conversion Rate Optimization Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven conversion rate optimization campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ..."
+  },
+  "marketing-automation": {
+    "title": "Marketing Automation",
+    "desc": "We engineer data-driven marketing automation campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our marketing automation strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Marketing Automation?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Marketing Automation Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven marketing automation campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  },
+  "data-analytics": {
+    "title": "Data Analytics",
+    "desc": "Transform your business with our elite data analytics services. We leverage industry insights to drive strategic growth and operational efficiency.",
+    "methodology": "Our data analytics framework provides actionable roadmaps that bridge the gap between your current state and your ambitious goals.",
+    "whyUs": [
+      {
+        "title": "Industry Veterans",
+        "desc": "Our strategists have decades of experience scaling enterprise companies."
+      },
+      {
+        "title": "Actionable Insights",
+        "desc": "We provide execution-ready plans, not just high-level theory."
+      },
+      {
+        "title": "Holistic Approach",
+        "desc": "We analyze your entire business ecosystem to find hidden leverage points."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the typical engagement length for Data Analytics?",
+        "a": "Strategic engagements usually begin with a 4-8 week deep dive, followed by ongoing advisory retainers."
+      },
+      {
+        "q": "Who will I be working with?",
+        "a": "You will be partnered directly with senior strategists, never handed off to junior associates."
+      }
+    ],
+    "deliverables": [
+      "Strategic Audit",
+      "Growth Roadmap",
+      "Resource Allocation",
+      "KPI Definition",
+      "Execution Advisory"
+    ],
+    "caseStudy": {
+      "id": "b2b",
+      "name": "Vertex Labs (B2B Strategy)"
+    },
+    "metaTitle": "Data Analytics Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "Transform your business with our elite data analytics services. We leverage industry insights to drive strategic growth and operational efficiency."
+  },
+  "business-intelligence": {
+    "title": "Business Intelligence",
+    "desc": "Transform your business with our elite business intelligence services. We leverage industry insights to drive strategic growth and operational efficiency.",
+    "methodology": "Our business intelligence framework provides actionable roadmaps that bridge the gap between your current state and your ambitious goals.",
+    "whyUs": [
+      {
+        "title": "Industry Veterans",
+        "desc": "Our strategists have decades of experience scaling enterprise companies."
+      },
+      {
+        "title": "Actionable Insights",
+        "desc": "We provide execution-ready plans, not just high-level theory."
+      },
+      {
+        "title": "Holistic Approach",
+        "desc": "We analyze your entire business ecosystem to find hidden leverage points."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the typical engagement length for Business Intelligence?",
+        "a": "Strategic engagements usually begin with a 4-8 week deep dive, followed by ongoing advisory retainers."
+      },
+      {
+        "q": "Who will I be working with?",
+        "a": "You will be partnered directly with senior strategists, never handed off to junior associates."
+      }
+    ],
+    "deliverables": [
+      "Strategic Audit",
+      "Growth Roadmap",
+      "Resource Allocation",
+      "KPI Definition",
+      "Execution Advisory"
+    ],
+    "caseStudy": {
+      "id": "b2b",
+      "name": "Vertex Labs (B2B Strategy)"
+    },
+    "metaTitle": "Business Intelligence Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "Transform your business with our elite business intelligence services. We leverage industry insights to drive strategic growth and operational efficiency."
+  },
+  "digital-strategy": {
+    "title": "Digital Strategy",
+    "desc": "Transform your business with our elite digital strategy services. We leverage industry insights to drive strategic growth and operational efficiency.",
+    "methodology": "Our digital strategy framework provides actionable roadmaps that bridge the gap between your current state and your ambitious goals.",
+    "whyUs": [
+      {
+        "title": "Industry Veterans",
+        "desc": "Our strategists have decades of experience scaling enterprise companies."
+      },
+      {
+        "title": "Actionable Insights",
+        "desc": "We provide execution-ready plans, not just high-level theory."
+      },
+      {
+        "title": "Holistic Approach",
+        "desc": "We analyze your entire business ecosystem to find hidden leverage points."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the typical engagement length for Digital Strategy?",
+        "a": "Strategic engagements usually begin with a 4-8 week deep dive, followed by ongoing advisory retainers."
+      },
+      {
+        "q": "Who will I be working with?",
+        "a": "You will be partnered directly with senior strategists, never handed off to junior associates."
+      }
+    ],
+    "deliverables": [
+      "Strategic Audit",
+      "Growth Roadmap",
+      "Resource Allocation",
+      "KPI Definition",
+      "Execution Advisory"
+    ],
+    "caseStudy": {
+      "id": "b2b",
+      "name": "Vertex Labs (B2B Strategy)"
+    },
+    "metaTitle": "Digital Strategy Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "Transform your business with our elite digital strategy services. We leverage industry insights to drive strategic growth and operational efficiency."
+  },
+  "brand-consulting": {
+    "title": "Brand Consulting",
+    "desc": "Transform your business with our elite brand consulting services. We leverage industry insights to drive strategic growth and operational efficiency.",
+    "methodology": "Our brand consulting framework provides actionable roadmaps that bridge the gap between your current state and your ambitious goals.",
+    "whyUs": [
+      {
+        "title": "Industry Veterans",
+        "desc": "Our strategists have decades of experience scaling enterprise companies."
+      },
+      {
+        "title": "Actionable Insights",
+        "desc": "We provide execution-ready plans, not just high-level theory."
+      },
+      {
+        "title": "Holistic Approach",
+        "desc": "We analyze your entire business ecosystem to find hidden leverage points."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the typical engagement length for Brand Consulting?",
+        "a": "Strategic engagements usually begin with a 4-8 week deep dive, followed by ongoing advisory retainers."
+      },
+      {
+        "q": "Who will I be working with?",
+        "a": "You will be partnered directly with senior strategists, never handed off to junior associates."
+      }
+    ],
+    "deliverables": [
+      "Strategic Audit",
+      "Growth Roadmap",
+      "Resource Allocation",
+      "KPI Definition",
+      "Execution Advisory"
+    ],
+    "caseStudy": {
+      "id": "b2b",
+      "name": "Vertex Labs (B2B Strategy)"
+    },
+    "metaTitle": "Brand Consulting Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "Transform your business with our elite brand consulting services. We leverage industry insights to drive strategic growth and operational efficiency."
+  },
+  "performance-marketing": {
+    "title": "Performance Marketing",
+    "desc": "We engineer data-driven performance marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI.",
+    "methodology": "Our performance marketing strategies rely on deep market research, competitive analysis, and relentless A/B testing.",
+    "whyUs": [
+      {
+        "title": "ROI Obsessed",
+        "desc": "We don't care about vanity metrics. We care about leads, sales, and revenue."
+      },
+      {
+        "title": "Data-Driven",
+        "desc": "Every campaign adjustment is backed by statistically significant data."
+      },
+      {
+        "title": "Transparent Reporting",
+        "desc": "24/7 access to live dashboards showing your exact acquisition costs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long until we see ROI from Performance Marketing?",
+        "a": "While initial traction can be seen in 30 days, substantial compounding ROI typically occurs between months 3-6."
+      },
+      {
+        "q": "How is budget handled?",
+        "a": "We provide transparent budget allocation recommendations based on algorithmic learning phases."
+      }
+    ],
+    "deliverables": [
+      "Market Research",
+      "Campaign Strategy",
+      "A/B Testing",
+      "Performance Tracking",
+      "Optimization Reports"
+    ],
+    "caseStudy": {
+      "id": "fintech",
+      "name": "NovaTech (FinTech Marketing)"
+    },
+    "metaTitle": "Performance Marketing Services | Zeonify Global - Growth & Tech Experts",
+    "metaDescription": "We engineer data-driven performance marketing campaigns designed to aggressively scale your traffic, outpace competitors, and deliver measurable ROI."
+  }
+}

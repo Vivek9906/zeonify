@@ -5,51 +5,54 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work | Zeonify Global</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>Our Work | Zeonify</title>
     <link rel="stylesheet" href="/src/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body>
+<body class="bg-brand-dark text-white font-sans antialiased">
 
     <!-- PAGE LOADER (Task 11) -->
-    <div id="page-loader" class="fixed w-full h-full z-[9999] flex flex-col items-center justify-center transition-opacity duration-500" style="background-color: var(--color-dark-bg); top: 0; left: 0;">
-        <div class="logo-pulse mb-6 relative w-20 h-20 flex items-center justify-center">
-            <img src="/new_logo.png" alt="Zeonify" class="w-full h-full object-contain logo-white-bg" style="animation: pulse-slow 2s infinite;">
+            <div id="page-loader" class="fixed w-full h-full z-[9999] flex flex-col items-center justify-center transition-opacity duration-500" style="background-color: var(--color-dark-bg); top: 0; left: 0;">
+        <div style="position: relative; width: 100%; max-width: 800px; display: flex; justify-content: center; align-items: center;">
+            <svg id="mainSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMinYMid slice" style="width: 100%; max-width: 800px; height: auto; max-height: 70vh; visibility: hidden;">
+                <g id="ribbon" fill="none" stroke-width="6">
+                  <path d="M130,302.94h65c50,0,50-17.91,100-17.91s50,17.91,100,17.91h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,296.94h65c50,0,51.75,18.16,101.75,18.16s48.25-18.16,98.25-18.16h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,308.94h65c50,0,53.41-12,103.41-12s46.59,12,96.59,12h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,315.1h65c50,0,50-45.9,100-45.9s50,45.9,100,45.9h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,291.03h65c50,0,50.82,11.91,100.82,11.91s49.18-11.91,99.18-11.91h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,285.03h65c50,0,50,45.78,100,45.78s50-45.78,100-45.78h65" style="mix-blend-mode: screen;" />
+                </g>
+            </svg>
+            <img id="loaderLogo" src="/new_logo.png" alt="Zeonify" style="position: absolute; width: 120px; height: 120px; object-fit: contain; opacity: 0; transform: scale(0.5); filter: drop-shadow(0 0 20px rgba(14,165,233,0.5));">
         </div>
-        <h2 class="text-2xl font-bold text-white tracking-tight mb-8">Zeonify Global</h2>
-        <div class="w-48 h-1 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.1);">
-            <div class="h-full rounded-full loader-progress" style="background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary)); width: 0%;"></div>
-        </div>
-    </div><!-- BACKGROUND GRADIENTS -->
+    </div>
+
+    <!-- BACKGROUND GRADIENTS -->
     <div class="fixed w-full h-full z-10 pointer-events-none" style="top:0; left:0; z-index:-1;">
-        <div class="absolute"
-            style="top:-10%; left:-10%; width:40%; height:40%; background:rgba(14,165,233,0.1); border-radius:50%; filter:blur(120px); animation: pulse-slow 4s infinite;">
-        </div>
-        <div class="absolute"
-            style="bottom:-10%; right:-10%; width:40%; height:40%; background:rgba(139,92,246,0.1); border-radius:50%; filter:blur(120px); animation: pulse-slow 4s infinite;">
-        </div>
+        <div class="absolute" style="top:10%; left:-10%; width:40%; height:40%; background:rgba(14,165,233,0.05); border-radius:50%; filter:blur(150px);"></div>
+        <div class="absolute" style="top:40%; right:-10%; width:30%; height:30%; background:rgba(139,92,246,0.05); border-radius:50%; filter:blur(150px);"></div>
     </div>
 
     <!-- TOPBAR -->
-<nav id="topbar" class="topbar">
-    <div class="container topbar-inner">
-        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
-            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
-            <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
-        </a>
-        <a href="/pages/contact.html" class="btn-cta group">
-            <span>Get Free Consultation</span>
-            <span style="transition: transform 0.3s;" class="group-hover:translate-x-1">→</span>
-        </a>
-    </div>
-</nav>
+    <nav id="topbar" class="topbar">
+        <div class="container topbar-inner">
+            <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
+                <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
+                <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
+            </a>
+            <a href="/pages/contact.html" class="btn-cta group">
+                <span>Start Your Project</span>
+                <span style="transition: transform 0.3s;" class="group-hover:translate-x-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </a>
+        </div>
+    </nav>
 
-<!-- NAVBAR -->
-<!-- SIDEBAR NAV -->
-<!-- UNIFIED NAVBAR -->
+    <!-- UNIFIED NAVBAR -->
 <nav id="navbar" class="main-nav relative">
     <div class="nav-indicator absolute" style="background: rgba(14, 165, 233, 0.15); border-radius: 9999px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; z-index: 0;"></div>
     <div class="nav-links relative z-10">
@@ -61,10 +64,66 @@
             <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path></svg>
             <span class="nav-text">About</span>
         </a>
-        <a href="/pages/services.html" class="nav-link" title="Services">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-            <span class="nav-text">Services</span>
-        </a>
+        <div class="nav-item" style="position: relative; display: flex;">
+            <a href="#" id="services-nav-link" class="nav-link" title="Services" style="display: flex; align-items: center; gap: 4px;">
+                <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span class="nav-text">Services</span>
+            </a>
+            <!-- Mega Menu -->
+            <div id="mega-menu" class="mega-menu" style="display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 24px; width: 95vw; max-width: 1000px; background: rgba(15,22,41,0.98); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px; box-shadow: 0 -10px 50px rgba(0,0,0,0.6); pointer-events: auto; z-index: 9999;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                    <!-- Column 1 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-primary)" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Design &amp; Dev
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/website-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Website Development</a></li>
+                            <li><a href="/pages/services/web-app-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Web App Development</a></li>
+                            <li><a href="/pages/services/ecommerce-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">E-commerce Development</a></li>
+                            <li><a href="/pages/services/ui-ux-design.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 2 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-secondary)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            Marketing
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/social-media-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Social Media Marketing</a></li>
+                            <li><a href="/pages/services/ppc-management.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">PPC Management</a></li>
+                            <li><a href="/pages/services/content-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Content Marketing</a></li>
+                            <li><a href="/pages/services/email-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Email Marketing</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 3 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-accent)" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Analytics &amp; Data
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/data-analytics.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Data Analytics</a></li>
+                            <li><a href="/pages/services/business-intelligence.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Business Intelligence</a></li>
+                            <li><a href="/pages/services/conversion-rate-optimization.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">CRO</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 4 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            Strategy
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/digital-strategy.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Digital Strategy</a></li>
+                            <li><a href="/pages/services/brand-consulting.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Brand Consulting</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
         <a href="/pages/work.html" class="nav-link" title="Work">
             <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
             <span class="nav-text">Work</span>
@@ -81,143 +140,215 @@
 </nav>
 
 
-<!-- PAGE CONTENT -->
-<section class="section-py relative z-10 fade-up" style="padding-top: 10rem;">
-    <div class="container">
+\n\n\n\n
 
-        <div class="text-center" style="margin-bottom: 5rem;">
-            <span class="eyebrow-tag">Portfolio</span>
-            <h1 class="text-5xl font-bold mb-6 mt-4 text-gradient">Recent Work</h1>
-            <p class="text-xl text-gray-400">Transforming brands through digital excellence.</p>
-        </div>
-        
-        <!-- Filter Tabs -->
-        <div class="portfolio-filters flex flex-wrap justify-center gap-4 mb-12">
-            <button class="filter-btn active" data-filter="all">All Work</button>
-            <button class="filter-btn" data-filter="web">Web Dev</button>
-            <button class="filter-btn" data-filter="marketing">Marketing</button>
-            <button class="filter-btn" data-filter="branding">Branding</button>
-            <button class="filter-btn" data-filter="social">Social Media</button>
-        </div>
+    <!-- PAGE CONTENT -->
+    <main>
+        <section class="section-py relative z-10" style="padding-top: 14rem; padding-bottom: 8rem;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <p class="text-sm font-bold tracking-[0.2em] text-gray-500 mb-4 uppercase">Selected Case Studies</p>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gradient tracking-tight">Our Work</h1>
+                    <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">Explore how we've helped ambitious brands engineer massive growth, disrupt industries, and build lasting legacies.</p>
+                </div>
 
-        <!-- Portfolio Masonry Grid -->
-        <div class="portfolio-grid" style="margin-bottom: 5rem;">
-            
-            <!-- Case Study 1 -->
-            <a href="/pages/work-detail.html?id=fintech" class="portfolio-card filter-item marketing" data-category="marketing">
-                <div class="portfolio-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000" alt="Fintech Scale Dashboard">
+                <!-- Filter Tabs -->
+                <div class="portfolio-filters flex flex-wrap justify-center gap-4 mb-16 fade-up">
+                    <button class="filter-btn active" data-filter="all">All Work</button>
+                    <button class="filter-btn" data-filter="web">Design & Dev</button>
+                    <button class="filter-btn" data-filter="marketing">Marketing</button>
+                    <button class="filter-btn" data-filter="branding">Branding</button>
                 </div>
-                <div class="portfolio-overlay">
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Performance Marketing</span>
-                        <h3 class="portfolio-title">Fintech Scale</h3>
-                        <p class="portfolio-desc">Scaled a fintech startup's user acquisition through targeted campaigns.</p>
-                        <span class="portfolio-metric">+220% Leads</span>
-                        <span class="portfolio-link">View Case Study →</span>
-                    </div>
-                </div>
-            </a>
 
-            <!-- Case Study 2 -->
-            <a href="/pages/work-detail.html?id=fashion" class="portfolio-card filter-item social" data-category="social">
-                <div class="portfolio-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1000" alt="Fashion Brand">
-                </div>
-                <div class="portfolio-overlay">
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Social Media</span>
-                        <h3 class="portfolio-title">Fashion Brand Revival</h3>
-                        <p class="portfolio-desc">Viral reels campaign that re-launched a legacy brand.</p>
-                        <span class="portfolio-metric">5M+ Views</span>
-                        <span class="portfolio-link">View Case Study →</span>
-                    </div>
-                </div>
-            </a>
+                <!-- Premium Large Grid Layout -->
+                <style>
+                    .work-grid {
+                        display: grid;
+                        grid-template-columns: repeat(1, 1fr);
+                        gap: 4rem;
+                    }
+                    @media (min-width: 768px) {
+                        .work-grid {
+                            grid-template-columns: repeat(2, 1fr);
+                        }
+                    }
+                    .work-card {
+                        display: flex;
+                        flex-direction: column;
+                        text-decoration: none;
+                        position: relative;
+                        border-radius: 24px;
+                        overflow: hidden;
+                        aspect-ratio: 4/3;
+                        border: 1px solid rgba(255,255,255,0.05);
+                        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    }
+                    .work-card .flex-col {
+                        position: absolute;
+                        inset: 0;
+                        z-index: 2;
+                        padding: 2rem;
+                        justify-content: flex-end;
+                        background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+                    }
+                    .work-card p {
+                        max-height: 0;
+                        opacity: 0;
+                        overflow: hidden;
+                        transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+                        margin-top: 0;
+                    }
+                    .work-card:hover p {
+                        max-height: 100px;
+                        opacity: 1;
+                        margin-top: 12px;
+                    }
+                    .work-card:hover {
+                        transform: translateY(-8px);
+                    }
+                    .work-img-container {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        z-index: 1;
+                        background: #111;
+                    }
+                    .work-img-container img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+                        opacity: 0.8;
+                    }
+                    .work-card:hover .work-img-container img {
+                        transform: scale(1.05);
+                        opacity: 1;
+                    }
+                    .work-overlay {
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+                        opacity: 0;
+                        transition: opacity 0.4s ease;
+                    }
+                    .work-card:hover .work-overlay {
+                        opacity: 1;
+                    }
+                    .work-tag {
+                        display: inline-flex;
+                        padding: 6px 14px;
+                        border-radius: 100px;
+                        background: rgba(255,255,255,0.1);
+                        backdrop-filter: blur(12px);
+                        font-size: 12px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 0.1em;
+                        color: #fff;
+                        border: 1px solid rgba(255,255,255,0.1);
+                        align-self: flex-start;
+                    }
+                </style>
 
-            <!-- Case Study 3 -->
-            <a href="/pages/work-detail.html?id=saas" class="portfolio-card filter-item web tall" data-category="web">
-                <div class="portfolio-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000" alt="SaaS Dashboard">
-                </div>
-                <div class="portfolio-overlay">
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Web Dev</span>
-                        <h3 class="portfolio-title">SaaS UI Overhaul</h3>
-                        <p class="portfolio-desc">Complete UI overhaul focusing on user retention and ease of use.</p>
-                        <span class="portfolio-metric">40% Conv.</span>
-                        <span class="portfolio-link">View Case Study →</span>
-                    </div>
-                </div>
-            </a>
+                <div class="work-grid">
+                    
+                    <!-- Case Study 1 -->
+                    <a href="/pages/work-detail.html?id=fintech" class="work-card filter-item marketing fade-up" data-category="marketing">
+                        <div class="work-img-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200" alt="Fintech Dashboard">
+                            <div class="work-overlay"></div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span class="work-tag" style="color: var(--color-brand-secondary);">Marketing</span>
+                            <h3 class="text-3xl font-bold text-white tracking-tight">Fintech Scale</h3>
+                            <p class="text-gray-400 text-lg leading-relaxed">Scaled a fintech startup's user acquisition through targeted campaigns, reducing CAC by 45%.</p>
+                        </div>
+                    </a>
 
-            <!-- Case Study 4 -->
-            <a href="/pages/work-detail.html?id=eco" class="portfolio-card filter-item branding" data-category="branding">
-                <div class="portfolio-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&q=80&w=1000" alt="Brand Identity">
-                </div>
-                <div class="portfolio-overlay">
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Branding</span>
-                        <h3 class="portfolio-title">Eco-friendly Startup</h3>
-                        <p class="portfolio-desc">Full brand identity kit and guidelines for a sustainable brand.</p>
-                        <span class="portfolio-metric">Award Winner</span>
-                        <span class="portfolio-link">View Case Study →</span>
-                    </div>
-                </div>
-            </a>
+                    <!-- Case Study 2 -->
+                    <a href="/pages/work-detail.html?id=fashion" class="work-card filter-item marketing fade-up" data-category="marketing">
+                        <div class="work-img-container">
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1200" alt="Fashion Brand">
+                            <div class="work-overlay"></div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span class="work-tag" style="color: var(--color-brand-accent);">Social Media</span>
+                            <h3 class="text-3xl font-bold text-white tracking-tight">Fashion Brand Revival</h3>
+                            <p class="text-gray-400 text-lg leading-relaxed">Viral short-form video campaigns that re-launched a legacy brand to a modern audience.</p>
+                        </div>
+                    </a>
 
-            <!-- Case Study 5 -->
-            <a href="/pages/work-detail.html?id=luxury" class="portfolio-card filter-item web tall" data-category="web">
-                <div class="portfolio-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1509631179647-0c708bd226ee?auto=format&fit=crop&q=80&w=1000" alt="E-commerce Platform">
-                </div>
-                <div class="portfolio-overlay">
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Web Dev</span>
-                        <h3 class="portfolio-title">Luxury E-commerce</h3>
-                        <p class="portfolio-desc">High-end retail experience optimized for mobile.</p>
-                        <span class="portfolio-metric">+150% Sales</span>
-                        <span class="portfolio-link">View Case Study →</span>
-                    </div>
-                </div>
-            </a>
+                    <!-- Case Study 3 -->
+                    <a href="/pages/work-detail.html?id=saas" class="work-card filter-item web fade-up" data-category="web">
+                        <div class="work-img-container">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200" alt="SaaS Dashboard">
+                            <div class="work-overlay"></div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span class="work-tag" style="color: var(--color-brand-primary);">Design & Dev</span>
+                            <h3 class="text-3xl font-bold text-white tracking-tight">SaaS UI Overhaul</h3>
+                            <p class="text-gray-400 text-lg leading-relaxed">Complete UI overhaul focusing on user retention, resulting in a 25% churn reduction.</p>
+                        </div>
+                    </a>
 
-            <!-- Case Study 6 -->
-            <a href="/pages/work-detail.html?id=b2b" class="portfolio-card filter-item marketing" data-category="marketing">
-                <div class="portfolio-img-wrapper">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32f7?auto=format&fit=crop&q=80&w=1000" alt="B2B Campaign">
-                </div>
-                <div class="portfolio-overlay">
-                    <div class="portfolio-content">
-                        <span class="portfolio-tag">Marketing</span>
-                        <h3 class="portfolio-title">B2B Lead Gen Engine</h3>
-                        <p class="portfolio-desc">Automated funnel capturing enterprise clients.</p>
-                        <span class="portfolio-metric">3x Pipeline</span>
-                        <span class="portfolio-link">View Case Study →</span>
-                    </div>
-                </div>
-            </a>
+                    <!-- Case Study 4 -->
+                    <a href="/pages/work-detail.html?id=eco" class="work-card filter-item branding fade-up" data-category="branding">
+                        <div class="work-img-container">
+                            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&q=80&w=1200" alt="Eco Branding">
+                            <div class="work-overlay"></div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span class="work-tag" style="color: #f59e0b;">Branding</span>
+                            <h3 class="text-3xl font-bold text-white tracking-tight">Eco-friendly Startup</h3>
+                            <p class="text-gray-400 text-lg leading-relaxed">Full brand identity kit and guidelines that secured a highly successful seed round.</p>
+                        </div>
+                    </a>
 
-        </div>
+                    <!-- Case Study 5 -->
+                    <a href="/pages/work-detail.html?id=luxury" class="work-card filter-item web fade-up" data-category="web">
+                        <div class="work-img-container">
+                            <img src="https://images.unsplash.com/photo-1509631179647-0c708bd226ee?auto=format&fit=crop&q=80&w=1200" alt="Luxury E-commerce">
+                            <div class="work-overlay"></div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span class="work-tag" style="color: var(--color-brand-primary);">Design & Dev</span>
+                            <h3 class="text-3xl font-bold text-white tracking-tight">Luxury E-commerce</h3>
+                            <p class="text-gray-400 text-lg leading-relaxed">Headless storefront built for speed, increasing Average Order Value by 35%.</p>
+                        </div>
+                    </a>
 
-    </div>
-</section>
-<!-- Footer -->
-<footer class="footer relative z-10 overflow-hidden">
-    <!-- CTA Strip -->
-    <div class="footer-cta-row bg-white/5 border-b border-white/10 py-24 mb-20 relative mt-10">
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-primary/10 to-brand-secondary/10 pointer-events-none"></div>
-        <div class="container relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Ready to build your digital presence?</h3>
-                <p class="text-gray-400">Let's craft an experience that sets you apart from the competition.</p>
+                    <!-- Case Study 6 -->
+                    <a href="/pages/work-detail.html?id=b2b" class="work-card filter-item marketing fade-up" data-category="marketing">
+                        <div class="work-img-container">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32f7?auto=format&fit=crop&q=80&w=1200" alt="B2B Engine">
+                            <div class="work-overlay"></div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span class="work-tag" style="color: var(--color-brand-secondary);">Marketing</span>
+                            <h3 class="text-3xl font-bold text-white tracking-tight">B2B Lead Gen Engine</h3>
+                            <p class="text-gray-400 text-lg leading-relaxed">Automated Account-Based Marketing funnel that captured Fortune 500 enterprise clients.</p>
+                        </div>
+                    </a>
+
+                </div>
+
             </div>
-            <a href="/pages/contact.html" class="btn-primary shrink-0 whitespace-nowrap">Start a Project</a>
-        </div>
-    </div>
+        </section>
+        
+        <!-- CTA -->
+        <section class="py-24 relative overflow-hidden fade-up">
+            <div class="absolute inset-0" style="background: radial-gradient(circle at center, rgba(14,165,233,0.1), transparent 70%);"></div>
+            <div class="container relative z-10 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8">Ready to see your brand here?</h2>
+                <a href="/pages/contact.html" class="btn-primary" style="background: white; color: black; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">Start Your Project</a>
+            </div>
+        </section>
+    </main>
 
-    <div class="container footer-grid">
+    <!-- FOOTER -->
+    <footer class="footer relative z-10 overflow-hidden">
+    <div class="container footer-grid" style="padding-top: 4rem;">
         <!-- Brand Column -->
         <div class="footer-brand">
             <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
@@ -225,24 +356,27 @@
                 <span class="logo-text" style="font-size: 1.25rem; color: #fff;">Zeonify Global</span>
             </a>
             <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
-            <div class="flex gap-4" style="margin-top: 24px;">
-                <a href="/pages/work-detail.html?id=saas" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: white; transition: background 0.2s;" class="hover:bg-brand-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg>
+            <div style="display: flex; gap: 1rem; margin-top: 24px;">
+                <a href="https://www.instagram.com/zeonifyglobal?igsh=YzlkenoxdG1lNGNu" target="_blank" class="social-icon-btn" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 </a>
-                <a href="/pages/work-detail.html?id=luxury" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: white; transition: background 0.2s;" class="hover:bg-brand-secondary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+                <a href="https://www.facebook.com/share/18vbwyXvWK/" target="_blank" class="social-icon-btn" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/zeonify-global/" target="_blank" class="social-icon-btn" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 </a>
             </div>
         </div>
         <!-- Services -->
         <div class="footer-col">
             <h4>Services</h4>
-            <a href="/pages/service-detail.html?id=brand">Brand Strategy</a>
-            <a href="/pages/service-detail.html?id=web">Web Development</a>
-            <a href="/pages/service-detail.html?id=seo">SEO & Performance</a>
-            <a href="/pages/service-detail.html?id=social">Social Media</a>
-            <a href="/pages/service-detail.html?id=video">Content Creation</a>
-            <a href="/pages/service-detail.html?id=performance">Performance Marketing</a>
+            <a href="/pages/services/brand-consulting.html">Brand Strategy</a>
+            <a href="/pages/services/website-development.html">Web Development</a>
+            <a href="/pages/services/seo-optimization.html">SEO &amp; Performance</a>
+            <a href="/pages/services/social-media-marketing.html">Social Media</a>
+            <a href="/pages/services/content-marketing.html">Content Creation</a>
+            <a href="/pages/services/performance-marketing.html">Performance Marketing</a>
         </div>
         <!-- Company -->
         <div class="footer-col">
@@ -255,7 +389,7 @@
         <!-- Resources -->
         <div class="footer-col">
             <h4>Resources</h4>
-            <a href="/pages/work-detail.html?id=b2b">Blog</a>
+            <a href="#">Blog</a>
             <a href="/pages/work.html">Case Studies</a>
             <a href="#faq">FAQ</a>
             <a href="/pages/contact.html">Support</a>
@@ -279,8 +413,75 @@
         </div>
     </div>
 </footer>
+    
+<!-- CodePen Animation Scripts -->
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/DrawSVGPlugin3.min.js"></script>
+<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/CustomEase3.min.js"></script>
+<script>
+  (function() {
+    let mainSVG = document.querySelector('#mainSVG');
+    if (!mainSVG) return;
+    
+    // Theme colors: Brand Primary (Sky 500), lighter Sky, Brand Secondary (Violet 500), lighter Violet, Brand Accent (Teal 500), lighter Teal
+    let colorArray = ['#0EA5E9', '#0EA5E9', '#8B5CF6', '#8B5CF6', '#14B8A6', '#14B8A6'];
+    let allRibbons = gsap.utils.toArray('#ribbon path');
+    let ribbonEase = CustomEase.create("custom", "M0,0 C0.2,0 0.327,0.248 0.46,0.454 0.605,0.68 0.704,1 1,1 ");
+
+    gsap.set('#mainSVG', { visibility: 'visible' });
+    gsap.set(allRibbons, { stroke: gsap.utils.wrap(colorArray) });
+
+    let tl = gsap.timeline({repeat: -1});
+    tl.fromTo(allRibbons, {
+        drawSVG: gsap.utils.wrap(['100% 84%','100% 84%','100% 83.8%',  '100% 85%',  '100% 84%', '100% 85%'])
+    }, {
+        duration: 2,
+        drawSVG: gsap.utils.wrap(['0% 16%', '0% 16%', '0% 16.2%', '0% 15%', '0% 16%', '0% 15%']),
+        stagger: { each: 0.12 },
+        ease: ribbonEase
+    })
+    .to('#ribbon', {
+        duration: tl.recent().duration(),
+        x: 276,
+        ease: 'linear'
+    }, 0);
+  })();
+</script>
 
 <script type="module" src="/src/main.js"></script>
-</body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const workCards = document.querySelectorAll('.filter-item');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const filterValue = btn.getAttribute('data-filter');
+                    
+                    workCards.forEach(card => {
+                        card.style.display = 'none';
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'flex';
+                            card.classList.remove('fade-up', 'visible');
+                            // Trigger reflow
+                            void card.offsetWidth;
+                            card.classList.add('fade-up');
+                            setTimeout(() => card.classList.add('visible'), 50);
+                        }
+                    });
+                });
+            });
 
+            // Initial reveal
+            setTimeout(() => {
+                document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+            }, 100);
+        });
+    </script>
+<script src="https://unpkg.com/lucide@latest"></script>`n</body>
 </html>

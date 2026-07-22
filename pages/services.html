@@ -8,22 +8,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>Services | Zeonify</title>
+    <title>Services | Zeonify Global</title>
     <link rel="stylesheet" href="/src/style.css">
 </head>
 
-<body>
+<body class="bg-brand-dark text-white font-sans antialiased">
 
     <!-- PAGE LOADER (Task 11) -->
-    <div id="page-loader" class="fixed w-full h-full z-[9999] flex flex-col items-center justify-center transition-opacity duration-500" style="background-color: var(--color-dark-bg); top: 0; left: 0;">
-        <div class="logo-pulse mb-6 relative w-20 h-20 flex items-center justify-center">
-            <img src="/new_logo.png" alt="Zeonify" class="w-full h-full object-contain logo-white-bg" style="animation: pulse-slow 2s infinite;">
+            <div id="page-loader" class="fixed w-full h-full z-[9999] flex flex-col items-center justify-center transition-opacity duration-500" style="background-color: var(--color-dark-bg); top: 0; left: 0;">
+        <div style="position: relative; width: 100%; max-width: 800px; display: flex; justify-content: center; align-items: center;">
+            <svg id="mainSVG" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMinYMid slice" style="width: 100%; max-width: 800px; height: auto; max-height: 70vh; visibility: hidden;">
+                <g id="ribbon" fill="none" stroke-width="6">
+                  <path d="M130,302.94h65c50,0,50-17.91,100-17.91s50,17.91,100,17.91h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,296.94h65c50,0,51.75,18.16,101.75,18.16s48.25-18.16,98.25-18.16h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,308.94h65c50,0,53.41-12,103.41-12s46.59,12,96.59,12h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,315.1h65c50,0,50-45.9,100-45.9s50,45.9,100,45.9h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,291.03h65c50,0,50.82,11.91,100.82,11.91s49.18-11.91,99.18-11.91h65" style="mix-blend-mode: screen;" />
+                  <path d="M130,285.03h65c50,0,50,45.78,100,45.78s50-45.78,100-45.78h65" style="mix-blend-mode: screen;" />
+                </g>
+            </svg>
+            <img id="loaderLogo" src="/new_logo.png" alt="Zeonify" style="position: absolute; width: 120px; height: 120px; object-fit: contain; opacity: 0; transform: scale(0.5); filter: drop-shadow(0 0 20px rgba(14,165,233,0.5));">
         </div>
-        <h2 class="text-2xl font-bold text-white tracking-tight mb-8">Zeonify Global</h2>
-        <div class="w-48 h-1 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.1);">
-            <div class="h-full rounded-full loader-progress" style="background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary)); width: 0%;"></div>
-        </div>
-    </div><!-- BACKGROUND GRADIENTS -->
+    </div>
+
+    <!-- BACKGROUND GRADIENTS -->
     <div class="fixed w-full h-full z-10 pointer-events-none" style="top:0; left:0; z-index:-1;">
         <div class="absolute"
             style="top:-10%; left:-10%; width:40%; height:40%; background:rgba(14,165,233,0.1); border-radius:50%; filter:blur(120px); animation: pulse-slow 4s infinite;">
@@ -34,22 +42,20 @@
     </div>
 
     <!-- TOPBAR -->
-<nav id="topbar" class="topbar">
-    <div class="container topbar-inner">
-        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
-            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
-            <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
-        </a>
-        <a href="/pages/contact.html" class="btn-cta group">
-            <span>Get Free Consultation</span>
-            <span style="transition: transform 0.3s;" class="group-hover:translate-x-1">→</span>
-        </a>
-    </div>
-</nav>
+    <nav id="topbar" class="topbar">
+        <div class="container topbar-inner">
+            <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
+                <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
+                <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
+            </a>
+            <a href="/pages/contact.html" class="btn-cta group">
+                <span>Start Your Project</span>
+                <span style="transition: transform 0.3s;" class="group-hover:translate-x-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </a>
+        </div>
+    </nav>
 
-<!-- NAVBAR -->
-<!-- SIDEBAR NAV -->
-<!-- UNIFIED NAVBAR -->
+    <!-- UNIFIED NAVBAR -->
 <nav id="navbar" class="main-nav relative">
     <div class="nav-indicator absolute" style="background: rgba(14, 165, 233, 0.15); border-radius: 9999px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; z-index: 0;"></div>
     <div class="nav-links relative z-10">
@@ -61,10 +67,66 @@
             <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path></svg>
             <span class="nav-text">About</span>
         </a>
-        <a href="/pages/services.html" class="nav-link" title="Services">
-            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-            <span class="nav-text">Services</span>
-        </a>
+        <div class="nav-item" style="position: relative; display: flex;">
+            <a href="#" id="services-nav-link" class="nav-link" title="Services" style="display: flex; align-items: center; gap: 4px;">
+                <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span class="nav-text">Services</span>
+            </a>
+            <!-- Mega Menu -->
+            <div id="mega-menu" class="mega-menu" style="display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 24px; width: 95vw; max-width: 1000px; background: rgba(15,22,41,0.98); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px; box-shadow: 0 -10px 50px rgba(0,0,0,0.6); pointer-events: auto; z-index: 9999;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                    <!-- Column 1 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-primary)" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Design &amp; Dev
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/website-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Website Development</a></li>
+                            <li><a href="/pages/services/web-app-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Web App Development</a></li>
+                            <li><a href="/pages/services/ecommerce-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">E-commerce Development</a></li>
+                            <li><a href="/pages/services/ui-ux-design.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 2 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-secondary)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            Marketing
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/social-media-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Social Media Marketing</a></li>
+                            <li><a href="/pages/services/ppc-management.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">PPC Management</a></li>
+                            <li><a href="/pages/services/content-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Content Marketing</a></li>
+                            <li><a href="/pages/services/email-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Email Marketing</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 3 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-accent)" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Analytics &amp; Data
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/data-analytics.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Data Analytics</a></li>
+                            <li><a href="/pages/services/business-intelligence.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Business Intelligence</a></li>
+                            <li><a href="/pages/services/conversion-rate-optimization.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">CRO</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 4 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            Strategy
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/digital-strategy.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Digital Strategy</a></li>
+                            <li><a href="/pages/services/brand-consulting.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Brand Consulting</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
         <a href="/pages/work.html" class="nav-link" title="Work">
             <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
             <span class="nav-text">Work</span>
@@ -80,235 +142,194 @@
     </div>
 </nav>
 
-<!-- PAGE CONTENT -->
-    <section class="section-py relative z-10" style="padding-top: 10rem;">
-        <div class="container">
-            <div class="text-center" style="margin-bottom: 5rem;">
-                <h1 class="text-5xl font-bold mb-6">Our Services</h1>
-                <p class="text-xl text-gray-400">Comprehensive solutions for modern brands.</p>
-            </div>
 
-            <div class="industries-grid services-carousel">
-                <!-- 1 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box"><span>🏛️</span></div>
-                    <h3 class="card-title">Interior Design</h3>
-                    <p class="card-desc">Elevate your aesthetic with digital presence.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 2 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: #a78bfa; background: rgba(139, 92, 246, 0.1);"><span>🏢</span></div>
-                    <h3 class="card-title">Corporate & Enterprises</h3>
-                    <p class="card-desc">Scalable solutions for established organizations.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 3 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: #4ade80; background: rgba(74, 222, 128, 0.1);"><span>🚀</span></div>
-                    <h3 class="card-title">Startups & Small Biz</h3>
-                    <p class="card-desc">Agile growth engines for new ventures.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 4 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: var(--color-brand-secondary);"><span>🛍️</span></div>
-                    <h3 class="card-title">Ecommerce & Retail</h3>
-                    <p class="card-desc">High-converting stores and campaigns.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 5 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: var(--color-brand-accent);"><span>⚕️</span></div>
-                    <h3 class="card-title">Healthcare & Medical</h3>
-                    <p class="card-desc">Trust-building platforms for patients.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 6 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box"><span>📚</span></div>
-                    <h3 class="card-title">Education & eLearning</h3>
-                    <p class="card-desc">Digital campuses and marketing.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 7 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: #a78bfa; background: rgba(139, 92, 246, 0.1);"><span>🏨</span></div>
-                    <h3 class="card-title">Hospitality & Travel</h3>
-                    <p class="card-desc">Immersive experiences to drive bookings.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 8 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: #4ade80; background: rgba(74, 222, 128, 0.1);"><span>🏡</span></div>
-                    <h3 class="card-title">Real Estate & Property</h3>
-                    <p class="card-desc">Lead generation and premium showcases.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 9 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: var(--color-brand-secondary);"><span>📈</span></div>
-                    <h3 class="card-title">Finance & Investment</h3>
-                    <p class="card-desc">Secure, authoritative financial branding.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 10 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: var(--color-brand-accent);"><span>🏦</span></div>
-                    <h3 class="card-title">Banking & Insurance</h3>
-                    <p class="card-desc">Modern interfaces for complex services.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 11 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box"><span>📸</span></div>
-                    <h3 class="card-title">Photography & Media</h3>
-                    <p class="card-desc">Visually striking portfolios and platforms.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
-                </div>
-                <!-- 12 -->
-                <div class="industry-card glass-card group lift-card fade-up">
-                    <div class="icon-box" style="color: #a78bfa; background: rgba(139, 92, 246, 0.1);"><span>⚖️</span></div>
-                    <h3 class="card-title">Law & Advisory</h3>
-                    <p class="card-desc">Professional presence that commands respect.</p>
-                    <a href="/pages/services.html" class="link-action">Learn More →</a>
+\n\n\n\n\n
+
+    <!-- PAGE CONTENT -->
+    <main>
+        <!-- Hero Section -->
+        <section class="section-py relative z-10" style="padding-top: 14rem; padding-bottom: 2rem;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 text-gradient tracking-tight">Our Services</h1>
+                    <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">Comprehensive, data-driven solutions engineered to disrupt markets, accelerate growth, and build lasting brand authority.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    
-    <!-- Trust Indicators -->
-    <section class="brands-section fade-up">
-        <p class="brands-label">TRUSTED BY AMBITIOUS BRANDS</p>
-        <div class="marquee-wrapper">
-            <div class="marquee-track-text">
-                <!-- Set 1 -->
-                <span class="brand-badge">NovaTech</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Vertex Labs</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Orbit Media</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">PeakFlow</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Axiom Group</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Luma Digital</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Crestline</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Solaris Co.</span><span class="brand-divider">✦</span>
-                <!-- Set 2 -->
-                <span class="brand-badge">NovaTech</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Vertex Labs</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Orbit Media</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">PeakFlow</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Axiom Group</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Luma Digital</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Crestline</span><span class="brand-divider">✦</span>
-                <span class="brand-badge">Solaris Co.</span><span class="brand-divider">✦</span>
-            </div>
-        </div>
-
-        <div class="container text-center" style="margin-top: 4rem;">
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center fade-up stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number" data-target="500" data-suffix="+">0</div>
-                    <div class="text-gray-400" style="margin-top: 8px;">Project Delivered</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="94" data-suffix="%">0</div>
-                    <div class="text-gray-400" style="margin-top: 8px;">Client Retention Rate</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="6" data-suffix="+">0</div>
-                    <div class="text-gray-400" style="margin-top: 8px;">Years of Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="25" data-suffix="+">0</div>
-                    <div class="text-gray-400" style="margin-top: 8px;">Serving Industries</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" data-target="5" data-suffix="+">0</div>
-                    <div class="text-gray-400" style="margin-top: 8px;">Countries Present</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Our Proven Development Process (Task 5) -->
-    <section id="process" class="section-py relative z-10" style="scroll-margin-top: 6rem; background: rgba(255,255,255,0.01);">
-        <div class="container">
-            <div class="text-center" style="margin-bottom: 5rem;">
-                <h2 class="section-title">Our Proven Development Process</h2>
-                <div style="width: 5rem; height: 0.25rem; background-color: var(--color-brand-primary); border-radius: 9999px; margin: 0 auto;"></div>
-                <p class="section-subtitle" style="margin-top: 1rem; max-width: 42rem; margin-left: auto; margin-right: auto;">From idea to execution, we build with precision and strategy.</p>
-            </div>
-
-                        <div class="process-section relative">
-                <!-- 1 -->
-                <div class="process-step fade-up">
-                    <div>
-                        <div class="process-card group glow-hover">
-                            <div class="process-number text-brand-primary">01</div>
-                            <h3 class="text-2xl font-bold mb-3 relative z-10">Understanding Your Vision</h3>
-                            <p class="text-gray-400 relative z-10">Discovery call to align on goals, brand, and market position.</p>
+        <!-- Services Detailed Overview -->
+        <section class="section-py relative z-10" style="background: rgba(255,255,255,0.01);">
+            <div class="container">
+                <div class="services-overview-container flex flex-col gap-24">
+                    
+                    <!-- Category 1: Design & Dev -->
+                    <div class="service-category fade-up">
+                        <div class="flex items-center gap-6 border-b border-white/10 pb-6" style="margin-bottom: 5rem;">
+                            <div style="width: 4rem; height: 4rem; border-radius: 16px; background: rgba(14,165,233,0.1); display: flex; align-items: center; justify-content: center; color: var(--color-brand-primary);">
+                                <i data-lucide="code-2" style="width: 32px; height: 32px;"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-4xl font-bold">Design & Development</h2>
+                                <p class="text-gray-400 mt-2">Scalable architecture meets pixel-perfect design.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <a href="/pages/services/website-development.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-primary transition-colors">
+                                <i data-lucide="layout-template" class="mb-6 text-brand-primary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-primary transition-colors">Website Development</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Lightning-fast, highly optimized websites built on modern stacks. We prioritize performance, accessibility, and conversion rate optimization to ensure your digital storefront dominates.</p>
+                            </a>
+                            <a href="/pages/services/web-app-development.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-primary transition-colors">
+                                <i data-lucide="app-window" class="mb-6 text-brand-primary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-primary transition-colors">Web App Development</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Complex, secure, and scalable web applications tailored to solve unique business challenges. From SaaS platforms to internal tools, we engineer for longevity.</p>
+                            </a>
+                            <a href="/pages/services/ecommerce-development.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-primary transition-colors">
+                                <i data-lucide="shopping-cart" class="mb-6 text-brand-primary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-primary transition-colors">E-commerce Development</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Robust online stores designed for maximum conversion. We implement frictionless checkout flows and powerful backend integrations for Shopify, WooCommerce, and custom builds.</p>
+                            </a>
+                            <a href="/pages/services/ui-ux-design.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-primary transition-colors">
+                                <i data-lucide="pen-tool" class="mb-6 text-brand-primary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-primary transition-colors">UI/UX Design</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Intuitive, data-backed user experiences that delight customers. We bridge the gap between aesthetic brilliance and functional necessity through rigorous testing.</p>
+                            </a>
                         </div>
                     </div>
-                </div>
-                <!-- 2 -->
-                <div class="process-step fade-up">
-                    <div>
-                        <div class="process-card group glow-hover">
-                            <div class="process-number text-brand-secondary">02</div>
-                            <h3 class="text-2xl font-bold mb-3 relative z-10">Strategy & Planning</h3>
-                            <p class="text-gray-400 relative z-10">Mapping the roadmap, wireframes, and growth plan.</p>
+
+                    <!-- Category 2: Marketing -->
+                    <div class="service-category fade-up">
+                        <div class="flex items-center gap-6 border-b border-white/10 pb-6" style="margin-bottom: 5rem;">
+                            <div style="width: 4rem; height: 4rem; border-radius: 16px; background: rgba(139,92,246,0.1); display: flex; align-items: center; justify-content: center; color: var(--color-brand-secondary);">
+                                <i data-lucide="smartphone" style="width: 32px; height: 32px;"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-4xl font-bold">Digital Marketing</h2>
+                                <p class="text-gray-400 mt-2">Aggressive acquisition and community building.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <a href="/pages/services/social-media-marketing.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-secondary transition-colors">
+                                <i data-lucide="share-2" class="mb-6 text-brand-secondary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-secondary transition-colors">Social Media Marketing</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Data-driven social campaigns that don't just build followers, but create loyal brand advocates. We dominate feeds across all major platforms with viral, engaging content.</p>
+                            </a>
+                            <a href="/pages/services/ppc-management.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-secondary transition-colors">
+                                <i data-lucide="mouse-pointer-click" class="mb-6 text-brand-secondary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-secondary transition-colors">PPC Management</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Hyper-targeted paid advertising designed to generate high-quality leads instantly. We optimize bids, creatives, and landing pages to ensure the lowest possible CAC.</p>
+                            </a>
+                            <a href="/pages/services/content-marketing.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-secondary transition-colors">
+                                <i data-lucide="file-text" class="mb-6 text-brand-secondary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-secondary transition-colors">Content Marketing</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Compelling storytelling that builds topical authority. From long-form SEO articles to punchy ad copy, we craft words that compel action and drive organic growth.</p>
+                            </a>
+                            <a href="/pages/services/email-marketing.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-secondary transition-colors">
+                                <i data-lucide="mail" class="mb-6 text-brand-secondary" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-brand-secondary transition-colors">Email Marketing</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Automated, highly-segmented email sequences that nurture leads and drastically improve customer retention. Turn your subscriber list into a predictable revenue engine.</p>
+                            </a>
                         </div>
                     </div>
-                </div>
-                <!-- 3 -->
-                <div class="process-step fade-up">
-                    <div>
-                        <div class="process-card group glow-hover">
-                            <div class="process-number text-brand-accent">03</div>
-                            <h3 class="text-2xl font-bold mb-3 relative z-10">Design & Development</h3>
-                            <p class="text-gray-400 relative z-10">Building the strategy, site, and campaign for real.</p>
+
+                    <!-- Category 3: Analytics -->
+                    <div class="service-category fade-up">
+                        <div class="flex items-center gap-6 border-b border-white/10 pb-6" style="margin-bottom: 5rem;">
+                            <div style="width: 4rem; height: 4rem; border-radius: 16px; background: rgba(20,184,166,0.1); display: flex; align-items: center; justify-content: center; color: var(--color-brand-accent);">
+                                <i data-lucide="bar-chart-3" style="width: 32px; height: 32px;"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-4xl font-bold">Analytics & Data</h2>
+                                <p class="text-gray-400 mt-2">Precision insights for strategic dominance.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <a href="/pages/services/data-analytics.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-accent transition-colors">
+                                <i data-lucide="pie-chart" class="mb-6 text-brand-accent" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-xl font-bold mb-4 group-hover:text-brand-accent transition-colors">Data Analytics</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">In-depth tracking and custom reporting dashboards to measure performance, attribute ROI accurately, and uncover hidden growth opportunities.</p>
+                            </a>
+                            <a href="/pages/services/business-intelligence.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-accent transition-colors">
+                                <i data-lucide="line-chart" class="mb-6 text-brand-accent" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-xl font-bold mb-4 group-hover:text-brand-accent transition-colors">Business Intelligence</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">Transforming scattered, raw data streams into coherent, actionable insights. We help executives make confident, data-backed strategic decisions.</p>
+                            </a>
+                            <a href="/pages/services/conversion-rate-optimization.html" class="glass-card group lift-card flex flex-col p-8 hover:border-brand-accent transition-colors">
+                                <i data-lucide="trending-up" class="mb-6 text-brand-accent" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-xl font-bold mb-4 group-hover:text-brand-accent transition-colors">CRO</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">Relentless A/B testing and user behavior analysis to maximize the value of your existing traffic. Even a 1% bump can yield massive revenue gains.</p>
+                            </a>
                         </div>
                     </div>
-                </div>
-                <!-- 4 -->
-                <div class="process-step fade-up">
-                    <div>
-                        <div class="process-card group glow-hover">
-                            <div class="process-number text-brand-primary">04</div>
-                            <h3 class="text-2xl font-bold mb-3 relative z-10">Testing & Optimization</h3>
-                            <p class="text-gray-400 relative z-10">QA, performance tuning, and conversion checks.</p>
+
+                    <!-- Category 4: Strategy -->
+                    <div class="service-category fade-up">
+                        <div class="flex items-center gap-6 border-b border-white/10 pb-6" style="margin-bottom: 5rem;">
+                            <div style="width: 4rem; height: 4rem; border-radius: 16px; background: rgba(245,158,11,0.1); display: flex; align-items: center; justify-content: center; color: #f59e0b;">
+                                <i data-lucide="compass" style="width: 32px; height: 32px;"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-4xl font-bold">Strategy & Consulting</h2>
+                                <p class="text-gray-400 mt-2">Architecting long-term brand equity.</p>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <!-- 5 -->
-                <div class="process-step fade-up">
-                    <div>
-                        <div class="process-card group glow-hover">
-                            <div class="process-number text-brand-secondary">05</div>
-                            <h3 class="text-2xl font-bold mb-3 relative z-10">Launch & Ongoing Support</h3>
-                            <p class="text-gray-400 relative z-10">Going live with continued reporting and iteration.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <a href="/pages/services/digital-strategy.html" class="glass-card group lift-card flex flex-col p-8 hover:border-[#f59e0b] transition-colors">
+                                <i data-lucide="map" class="mb-6 text-[#f59e0b]" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-[#f59e0b] transition-colors">Digital Strategy</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Comprehensive digital blueprints designed to align technology, marketing, and operations with your overarching long-term business objectives.</p>
+                            </a>
+                            <a href="/pages/services/brand-consulting.html" class="glass-card group lift-card flex flex-col p-8 hover:border-[#f59e0b] transition-colors">
+                                <i data-lucide="award" class="mb-6 text-[#f59e0b]" style="width: 32px; height: 32px;"></i>
+                                <h3 class="text-2xl font-bold mb-4 group-hover:text-[#f59e0b] transition-colors">Brand Consulting</h3>
+                                <p class="text-gray-400 text-base leading-relaxed">Establish a dominant market position. We refine your value proposition, visual identity, and brand voice to resonate deeply with your target demographic.</p>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-        
-    </section>
+        </section>
 
-    <!-- Footer -->
-<footer class="footer relative z-10 overflow-hidden">
-    <!-- CTA Strip -->
-    <div class="footer-cta-row bg-white/5 border-b border-white/10 py-24 mb-20 relative mt-10">
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-primary/10 to-brand-secondary/10 pointer-events-none"></div>
-        <div class="container relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-                <h3 class="text-2xl md:text-3xl font-bold text-white mb-2">Ready to build your digital presence?</h3>
-                <p class="text-gray-400">Let's craft an experience that sets you apart from the competition.</p>
+        <!-- Trust & Stats (Replacing text marquee with SVG icons and fixing stats) -->
+        <section class="section-py relative z-10 fade-up" style="margin-top: 4rem;">
+            <div class="container text-center">
+
+                <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-60">
+                    <i data-lucide="figma" style="width: 40px; height: 40px;"></i>
+                    <i data-lucide="framer" style="width: 40px; height: 40px;"></i>
+                    <i data-lucide="github" style="width: 40px; height: 40px;"></i>
+                    <i data-lucide="slack" style="width: 40px; height: 40px;"></i>
+                    <i data-lucide="trello" style="width: 40px; height: 40px;"></i>
+                    <i data-lucide="twitch" style="width: 40px; height: 40px;"></i>
+                </div>
             </div>
-            <a href="/pages/contact.html" class="btn-primary shrink-0 whitespace-nowrap">Start a Project</a>
-        </div>
-    </div>
 
-    <div class="container footer-grid">
+            <div class="container text-center" style="margin-top: 8rem;">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center fade-up stats-grid">
+                    <div class="stat-card p-8 rounded-3xl" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="stat-number text-5xl font-bold text-gradient" data-target="500" data-suffix="+" style="margin-bottom: 12px;">0</div>
+                        <div class="text-gray-400 font-medium">Projects Delivered</div>
+                    </div>
+                    <div class="stat-card p-8 rounded-3xl" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="stat-number text-5xl font-bold text-gradient" data-target="150" data-suffix="M+" style="margin-bottom: 12px;">0</div>
+                        <div class="text-gray-400 font-medium">Revenue Generated</div>
+                    </div>
+                    <div class="stat-card p-8 rounded-3xl" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="stat-number text-5xl font-bold text-gradient" data-target="25" data-suffix="+" style="margin-bottom: 12px;">0</div>
+                        <div class="text-gray-400 font-medium">Global Markets</div>
+                    </div>
+                    <div class="stat-card p-8 rounded-3xl" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="stat-number text-5xl font-bold text-gradient" data-target="6" data-suffix="+" style="margin-bottom: 12px;">0</div>
+                        <div class="text-gray-400 font-medium">Years of Excellence</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer relative z-10 overflow-hidden">
+    <div class="container footer-grid" style="padding-top: 4rem;">
         <!-- Brand Column -->
         <div class="footer-brand">
             <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
@@ -316,24 +337,27 @@
                 <span class="logo-text" style="font-size: 1.25rem; color: #fff;">Zeonify Global</span>
             </a>
             <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
-            <div class="flex gap-4" style="margin-top: 24px;">
-                <a href="#" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: white; transition: background 0.2s;" class="hover:bg-brand-primary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg>
+            <div style="display: flex; gap: 1rem; margin-top: 24px;">
+                <a href="https://www.instagram.com/zeonifyglobal?igsh=YzlkenoxdG1lNGNu" target="_blank" class="social-icon-btn" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 </a>
-                <a href="#" style="width: 2.5rem; height: 2.5rem; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; color: white; transition: background 0.2s;" class="hover:bg-brand-secondary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+                <a href="https://www.facebook.com/share/18vbwyXvWK/" target="_blank" class="social-icon-btn" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/zeonify-global/" target="_blank" class="social-icon-btn" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 </a>
             </div>
         </div>
         <!-- Services -->
         <div class="footer-col">
             <h4>Services</h4>
-            <a href="/pages/service-detail.html?id=brand">Brand Strategy</a>
-            <a href="/pages/service-detail.html?id=web">Web Development</a>
-            <a href="/pages/service-detail.html?id=seo">SEO & Performance</a>
-            <a href="/pages/service-detail.html?id=social">Social Media</a>
-            <a href="/pages/service-detail.html?id=video">Content Creation</a>
-            <a href="/pages/service-detail.html?id=performance">Performance Marketing</a>
+            <a href="/pages/services/brand-consulting.html">Brand Strategy</a>
+            <a href="/pages/services/website-development.html">Web Development</a>
+            <a href="/pages/services/seo-optimization.html">SEO &amp; Performance</a>
+            <a href="/pages/services/social-media-marketing.html">Social Media</a>
+            <a href="/pages/services/content-marketing.html">Content Creation</a>
+            <a href="/pages/services/performance-marketing.html">Performance Marketing</a>
         </div>
         <!-- Company -->
         <div class="footer-col">
@@ -370,8 +394,41 @@
         </div>
     </div>
 </footer>
+    
+<!-- CodePen Animation Scripts -->
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/DrawSVGPlugin3.min.js"></script>
+<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/CustomEase3.min.js"></script>
+<script>
+  (function() {
+    let mainSVG = document.querySelector('#mainSVG');
+    if (!mainSVG) return;
+    
+    // Theme colors: Brand Primary (Sky 500), lighter Sky, Brand Secondary (Violet 500), lighter Violet, Brand Accent (Teal 500), lighter Teal
+    let colorArray = ['#0EA5E9', '#0EA5E9', '#8B5CF6', '#8B5CF6', '#14B8A6', '#14B8A6'];
+    let allRibbons = gsap.utils.toArray('#ribbon path');
+    let ribbonEase = CustomEase.create("custom", "M0,0 C0.2,0 0.327,0.248 0.46,0.454 0.605,0.68 0.704,1 1,1 ");
+
+    gsap.set('#mainSVG', { visibility: 'visible' });
+    gsap.set(allRibbons, { stroke: gsap.utils.wrap(colorArray) });
+
+    let tl = gsap.timeline({repeat: -1});
+    tl.fromTo(allRibbons, {
+        drawSVG: gsap.utils.wrap(['100% 84%','100% 84%','100% 83.8%',  '100% 85%',  '100% 84%', '100% 85%'])
+    }, {
+        duration: 2,
+        drawSVG: gsap.utils.wrap(['0% 16%', '0% 16%', '0% 16.2%', '0% 15%', '0% 16%', '0% 15%']),
+        stagger: { each: 0.12 },
+        ease: ribbonEase
+    })
+    .to('#ribbon', {
+        duration: tl.recent().duration(),
+        x: 276,
+        ease: 'linear'
+    }, 0);
+  })();
+</script>
 
 <script type="module" src="/src/main.js"></script>
-</body>
-
+<script src="https://unpkg.com/lucide@latest"></script>`n</body>
 </html>

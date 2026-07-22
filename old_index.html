@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>SaaS Platform | Modern Solutions</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+    <div id="page-loader" class="fixed w-full h-full z-[9999] flex flex-col items-center justify-center transition-opacity duration-500" style="background-color: var(--color-dark-bg); top: 0; left: 0;">
+        <div class="logo-pulse mb-6 relative w-20 h-20 flex items-center justify-center">
+            <img src="/new_logo.png" alt="Zeonify" class="w-full h-full object-contain logo-white-bg" style="animation: pulse-slow 2s infinite;">
+        </div>
+        <h2 class="text-2xl font-bold text-white tracking-tight mb-8">Zeonify Global</h2>
+        <div class="w-48 h-1 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.1);">
+            <div class="h-full rounded-full loader-progress" style="background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary)); width: 0%;"></div>
+        </div>
+    </div>
+    
+
+
+    <!-- Background Gradients -->
+    <div class="fixed w-full h-full z-10 pointer-events-none" style="top:0; left:0; z-index:-1;">
+        <div class="absolute"
+            style="top:-10%; left:-10%; width:40%; height:40%; background:rgba(14,165,233,0.1); border-radius:50%; filter:blur(120px); animation: pulse-slow 4s infinite;">
+        </div>
+        <div class="absolute"
+            style="bottom:-10%; right:-10%; width:40%; height:40%; background:rgba(139,92,246,0.1); border-radius:50%; filter:blur(120px); animation: pulse-slow 4s infinite;">
+        </div>
+    </div>
+
+
+    <!-- TOPBAR -->
+<nav id="topbar" class="topbar">
+    <div class="container topbar-inner">
+        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
+            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
+            <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
+        </a>
+        <a href="/pages/contact.html" class="btn-cta group">
+            <span>Get Free Consultation</span>
+            <span style="transition: transform 0.3s;" class="group-hover:translate-x-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        </a>
+    </div>
+</nav>
+
+<!-- NAVBAR -->
+<!-- SIDEBAR NAV -->
+<!-- UNIFIED NAVBAR -->
+<nav id="navbar" class="main-nav relative">
+    <div class="nav-indicator absolute" style="background: rgba(14, 165, 233, 0.15); border-radius: 9999px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; z-index: 0;"></div>
+    <div class="nav-links relative z-10">
+        <a href="/index.html" class="nav-link" title="Home">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span class="nav-text">Home</span>
+        </a>
+        <a href="/pages/about.html" class="nav-link" title="About">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path></svg>
+            <span class="nav-text">About</span>
+        </a>
+        <div class="nav-item" style="position: relative; display: flex;">
+            <a href="#" id="services-nav-link" class="nav-link" title="Services" style="display: flex; align-items: center; gap: 4px;">
+                <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span class="nav-text">Services</span>
+            </a>
+            <!-- Mega Menu -->
+            <div id="mega-menu" class="mega-menu" style="display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 24px; width: 95vw; max-width: 1000px; background: rgba(15,22,41,0.98); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px; box-shadow: 0 -10px 50px rgba(0,0,0,0.6); pointer-events: auto; z-index: 9999;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                    <!-- Column 1 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-primary)" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            Design &amp; Dev
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/website-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Website Development</a></li>
+                            <li><a href="/pages/services/web-app-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Web App Development</a></li>
+                            <li><a href="/pages/services/ecommerce-development.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">E-commerce Development</a></li>
+                            <li><a href="/pages/services/ui-ux-design.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 2 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-secondary)" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            Marketing
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/social-media-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Social Media Marketing</a></li>
+                            <li><a href="/pages/services/ppc-management.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">PPC Management</a></li>
+                            <li><a href="/pages/services/content-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Content Marketing</a></li>
+                            <li><a href="/pages/services/email-marketing.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Email Marketing</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 3 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-accent)" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            Analytics &amp; Data
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/data-analytics.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Data Analytics</a></li>
+                            <li><a href="/pages/services/business-intelligence.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Business Intelligence</a></li>
+                            <li><a href="/pages/services/conversion-rate-optimization.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">CRO</a></li>
+                        </ul>
+                    </div>
+                    <!-- Column 4 -->
+                    <div>
+                        <h4 style="color: white; font-weight: 700; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            Strategy
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/pages/services/digital-strategy.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Digital Strategy</a></li>
+                            <li><a href="/pages/services/brand-consulting.html" style="color: #9ca3af; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#9ca3af'">Brand Consulting</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="/pages/work.html" class="nav-link" title="Work">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <span class="nav-text">Work</span>
+        </a>
+        <a href="/pages/careers.html" class="nav-link" title="Careers">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"></path><path d="M12 14c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5z"></path></svg>
+            <span class="nav-text">Careers</span>
+        </a>
+        <a href="/pages/contact.html" class="nav-link" title="Contact">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span class="nav-text">Contact</span>
+        </a>
+    </div>
+</nav>
+
+
+\n\n
+
+<!-- Hero Section -->
+    <section id="hero" class="hero-section" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,194,255,0.15), transparent); background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 64px 64px;">
+        <!-- Animated Gradient Background -->
+        <div class="absolute w-full h-full -z-10 overflow-hidden" style="top:0; left:0;">
+            <div class="liquid-flow"></div>
+        </div>
+
+        <div class="container relative z-10 hero-content"> <!-- Added relative z-10 to ensure text is selectable -->
+
+
+            <!-- Heading -->
+            <h1 class="hero-title fade-up">
+                Presence That <br />
+                <span class="hero-gradient-text">
+                    Performs
+                </span>
+            </h1>
+
+            <!-- Description -->
+            <p class="hero-desc fade-up" style="transition-delay: 0.1s;">
+                We help brands build a powerful digital presence and turn visibility into measurable growth.
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="/pages/contact.html" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.125rem;">
+                    Start Your Project
+                </a>
+
+                <a href="/pages/work.html" class="btn-glass group">
+                    <span>View Our Work</span>
+                    <span style="transition: transform 0.2s;" class="group-hover:translate-x-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- About & Services Preview -->
+    <section id="features" class="section-py relative z-10" style="scroll-margin-top: 6rem;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem;">
+                <h2 class="section-title">Our Core Services</h2>
+                <div
+                    style="width: 5rem; height: 0.25rem; background-color: var(--color-brand-primary); border-radius: 9999px; margin: 0 auto;">
+                </div>
+                <p class="section-subtitle" style="margin-top: 1rem; max-width: 42rem; margin-left: auto; margin-right: auto;">Comprehensive solutions designed
+                    for scalable growth across global markets.</p>
+            </div>
+
+            <div class="industries-grid services-carousel">
+                <!-- 1 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polygon points="12 2 2 7 22 7"></polygon><line x1="6" y1="22" x2="6" y2="7"></line><line x1="10" y1="22" x2="10" y2="7"></line><line x1="14" y1="22" x2="14" y2="7"></line><line x1="18" y1="22" x2="18" y2="7"></line><line x1="2" y1="22" x2="22" y2="22"></line></svg></span></div>
+                    <h3 class="card-title">Interior Design</h3>
+                    <p class="card-desc">Elevate your aesthetic with digital presence.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 2 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: #a78bfa; background: rgba(139, 92, 246, 0.1);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg></span></div>
+                    <h3 class="card-title">Corporate & Enterprises</h3>
+                    <p class="card-desc">Scalable solutions for established organizations.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 3 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: #4ade80; background: rgba(74, 222, 128, 0.1);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></span></div>
+                    <h3 class="card-title">Startups & Small Biz</h3>
+                    <p class="card-desc">Agile growth engines for new ventures.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 4 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: var(--color-brand-secondary);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span></div>
+                    <h3 class="card-title">Ecommerce & Retail</h3>
+                    <p class="card-desc">High-converting stores and campaigns.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 5 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: var(--color-brand-accent);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span></div>
+                    <h3 class="card-title">Healthcare & Medical</h3>
+                    <p class="card-desc">Trust-building platforms for patients.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 6 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg></span></div>
+                    <h3 class="card-title">Education & eLearning</h3>
+                    <p class="card-desc">Digital campuses and marketing.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 7 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: #a78bfa; background: rgba(139, 92, 246, 0.1);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M10 22v-6.57"></path><path d="M12 11h.01"></path><path d="M12 7h.01"></path><path d="M14 15.43V22"></path><path d="M15 16a5 5 0 0 0-6 0"></path><path d="M16 11h.01"></path><path d="M16 7h.01"></path><path d="M8 11h.01"></path><path d="M8 7h.01"></path><rect x="4" y="2" width="16" height="20" rx="2"></rect></svg></span></div>
+                    <h3 class="card-title">Hospitality & Travel</h3>
+                    <p class="card-desc">Immersive experiences to drive bookings.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 8 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: #4ade80; background: rgba(74, 222, 128, 0.1);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span></div>
+                    <h3 class="card-title">Real Estate & Property</h3>
+                    <p class="card-desc">Lead generation and premium showcases.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 9 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: var(--color-brand-secondary);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span></div>
+                    <h3 class="card-title">Finance & Investment</h3>
+                    <p class="card-desc">Secure, authoritative financial branding.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 10 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: var(--color-brand-accent);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span></div>
+                    <h3 class="card-title">Banking & Insurance</h3>
+                    <p class="card-desc">Modern interfaces for complex services.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 11 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span></div>
+                    <h3 class="card-title">Photography & Media</h3>
+                    <p class="card-desc">Visually striking portfolios and platforms.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+                <!-- 12 -->
+                <div class="industry-card glass-card group lift-card fade-up">
+                    <div class="icon-box" style="color: #a78bfa; background: rgba(139, 92, 246, 0.1);"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 2v20"></path><path d="M22 6l-10-4-10 4"></path><path d="M5 16h14"></path><path d="M5 16v-6"></path><path d="M19 16v-6"></path></svg></span></div>
+                    <h3 class="card-title">Law & Advisory</h3>
+                    <p class="card-desc">Professional presence that commands respect.</p>
+                    <a href="/pages/services.html" class="link-action">Learn More <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Trust Indicators -->
+    <section class="brands-section fade-up">
+        <p class="brands-label">TRUSTED BY AMBITIOUS BRANDS</p>
+        <div class="marquee-wrapper">
+            <div class="marquee-track-text">
+                <!-- Set 1 -->
+                <span class="brand-badge">NovaTech</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Vertex Labs</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Orbit Media</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">PeakFlow</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Axiom Group</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Luma Digital</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Crestline</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Solaris Co.</span><span class="brand-divider">✦</span>
+                <!-- Set 2 -->
+                <span class="brand-badge">NovaTech</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Vertex Labs</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Orbit Media</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">PeakFlow</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Axiom Group</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Luma Digital</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Crestline</span><span class="brand-divider">✦</span>
+                <span class="brand-badge">Solaris Co.</span><span class="brand-divider">✦</span>
+            </div>
+        </div>
+
+        <div class="container text-center" style="margin-top: 4rem;">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center fade-up stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="500" data-suffix="+">0</div>
+                    <div class="text-gray-400" style="margin-top: 8px;">Project Delivered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="94" data-suffix="%">0</div>
+                    <div class="text-gray-400" style="margin-top: 8px;">Client Retention Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="6" data-suffix="+">0</div>
+                    <div class="text-gray-400" style="margin-top: 8px;">Years of Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="25" data-suffix="+">0</div>
+                    <div class="text-gray-400" style="margin-top: 8px;">Serving Industries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="5" data-suffix="+">0</div>
+                    <div class="text-gray-400" style="margin-top: 8px;">Countries Present</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Proven Development Process (Task 5) -->
+    <section id="process" class="section-py relative z-10" style="scroll-margin-top: 6rem; background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem;">
+                <h2 class="section-title">Our Proven Development Process</h2>
+                <div style="width: 5rem; height: 0.25rem; background-color: var(--color-brand-primary); border-radius: 9999px; margin: 0 auto;"></div>
+                <p class="section-subtitle" style="margin-top: 1rem; max-width: 42rem; margin-left: auto; margin-right: auto;">From idea to execution, we build with precision and strategy.</p>
+            </div>
+
+                        <div class="process-section relative">
+                <!-- 1 -->
+                <div class="process-step fade-up">
+                    <div>
+                        <div class="process-card group glow-hover">
+                            <div class="process-number text-brand-primary">01</div>
+                            <h3 class="text-2xl font-bold mb-3 relative z-10">Understanding Your Vision</h3>
+                            <p class="text-gray-400 relative z-10">Discovery call to align on goals, brand, and market position.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="process-step fade-up">
+                    <div>
+                        <div class="process-card group glow-hover">
+                            <div class="process-number text-brand-secondary">02</div>
+                            <h3 class="text-2xl font-bold mb-3 relative z-10">Strategy & Planning</h3>
+                            <p class="text-gray-400 relative z-10">Mapping the roadmap, wireframes, and growth plan.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="process-step fade-up">
+                    <div>
+                        <div class="process-card group glow-hover">
+                            <div class="process-number text-brand-accent">03</div>
+                            <h3 class="text-2xl font-bold mb-3 relative z-10">Design & Development</h3>
+                            <p class="text-gray-400 relative z-10">Building the strategy, site, and campaign for real.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="process-step fade-up">
+                    <div>
+                        <div class="process-card group glow-hover">
+                            <div class="process-number text-brand-primary">04</div>
+                            <h3 class="text-2xl font-bold mb-3 relative z-10">Testing & Optimization</h3>
+                            <p class="text-gray-400 relative z-10">QA, performance tuning, and conversion checks.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="process-step fade-up">
+                    <div>
+                        <div class="process-card group glow-hover">
+                            <div class="process-number text-brand-secondary">05</div>
+                            <h3 class="text-2xl font-bold mb-3 relative z-10">Launch & Ongoing Support</h3>
+                            <p class="text-gray-400 relative z-10">Going live with continued reporting and iteration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries We Serve -->
+    <section id="industries-serve" class="section-py relative z-10 fade-up">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2 class="text-3xl font-bold text-gradient">Trusted Across Industries</h2>
+                <p class="text-gray-400 mt-4">We deliver tailored solutions for diverse business sectors.</p>
+            </div>
+            <div class="industries-badge-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span> E-commerce &amp; Retail</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span> Real Estate</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span> Healthcare</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg></span> Education &amp; eLearning</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.6L3 8l7 4-3 3-3-1-2 2 4 4 2-2-1-3 3-3 4 7 1.2-.7c.4-.2.7-.6.6-1.1z"></path></svg></span> Hospitality &amp; Travel</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span> Finance &amp; Banking</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></span> Startups &amp; Small Biz</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg></span> Corporate &amp; Enterprise</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 2v20"></path><path d="M22 6l-10-4-10 4"></path><path d="M5 16h14"></path><path d="M5 16v-6"></path><path d="M19 16v-6"></path></svg></span> Law &amp; Advisory</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span> Photography &amp; Media</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M20.38 3.46 16 2a8.5 8.5 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg></span> Fashion &amp; Lifestyle</div>
+                <div class="industry-badge glass"><span class="badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="m18 10 3 3"></path><path d="M18 22V2"></path><path d="m3 10 3 3"></path><path d="M6 22V2"></path><path d="M12 22v-4"></path><path d="M12 10v4"></path></svg></span> Food &amp; Beverage</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (Task 9) -->
+    <section id="testimonials" class="section-py relative z-10 fade-up" style="overflow: hidden; padding-bottom: 2rem;">
+        <div class="container text-center" style="margin-bottom: 3rem;">
+            <h2 class="hero-title text-gradient" style="font-size: 3rem;">Loved by builders</h2>
+        </div>
+        <div id="testimonial-carousel" class="relative w-full" style="overflow: hidden; user-select: none;">
+            <div class="testimonial-marquee">
+                <!-- Review Card 1 -->
+                <div class="testimonial-card lift-card" style="min-width: 350px;">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="flex items-center gap-4" style="margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                        <div class="avatar-initials" style="background: linear-gradient(135deg, #667eea, #764ba2);">AC</div>
+                        <div>
+                            <h4 class="font-bold">Alex Chen</h4>
+                            <p class="text-gray-400 text-sm">CTO at Vertex</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 relative z-2">"The best workflow automation tool we've ever used. It transformed how our engineering team operates."</p>
+                </div>
+                <!-- Review Card 2 -->
+                <div class="testimonial-card lift-card" style="min-width: 350px;">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="flex items-center gap-4" style="margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                        <div class="avatar-initials" style="background: linear-gradient(135deg, #f093fb, #f5576c);">SJ</div>
+                        <div>
+                            <h4 class="font-bold">Sarah Jones</h4>
+                            <p class="text-gray-400 text-sm">Product Lead</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 relative z-2">"Incredible UI. It feels so premium and the performance is unmatched. Highly recommended."</p>
+                </div>
+                <!-- Review Card 3 -->
+                <div class="testimonial-card lift-card" style="min-width: 350px;">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="flex items-center gap-4" style="margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                        <div class="avatar-initials" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">MR</div>
+                        <div>
+                            <h4 class="font-bold">Mike Ross</h4>
+                            <p class="text-gray-400 text-sm">Founder</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 relative z-2">"We scaled to 1M users and Nova didn't even blink. Solid architecture."</p>
+                </div>
+                <!-- Review Card 4 -->
+                <div class="testimonial-card lift-card" style="min-width: 350px;">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="flex items-center gap-4" style="margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                        <div class="avatar-initials" style="background: linear-gradient(135deg, #10b981, #3b82f6);">DT</div>
+                        <div>
+                            <h4 class="font-bold">David Thompson</h4>
+                            <p class="text-gray-400 text-sm">Marketing Director</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 relative z-2">"Our conversions doubled in the first month. The data-driven approach they take is simply unmatched."</p>
+                </div>
+                <!-- Review Card 5 -->
+                <div class="testimonial-card lift-card" style="min-width: 350px;">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="flex items-center gap-4" style="margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                        <div class="avatar-initials" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">EW</div>
+                        <div>
+                            <h4 class="font-bold">Emily Wong</h4>
+                            <p class="text-gray-400 text-sm">CEO at Elevate</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 relative z-2">"From strategy to execution, Zeonify delivered excellence. They truly understand modern digital presence."</p>
+                </div>
+                <!-- Review Card 6 -->
+                <div class="testimonial-card lift-card" style="min-width: 350px;">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="flex items-center gap-4" style="margin-bottom: 1.5rem; position: relative; z-index: 2;">
+                        <div class="avatar-initials" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">JL</div>
+                        <div>
+                            <h4 class="font-bold">James Lee</h4>
+                            <p class="text-gray-400 text-sm">Head of Growth</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 relative z-2">"The team's agility and speed to market gave us a massive competitive advantage this quarter."</p>
+                </div>
+            </div>
+            
+        </div>
+
+    </section>
+
+    
+    <!-- Why Choose Us (Task 3) -->
+    <section id="why-us" class="section-py relative z-10 fade-up">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <h2 class="text-3xl md:text-5xl font-bold text-gradient tracking-tight">Why Brands Choose Zeonify</h2>
+                <p class="text-gray-400 mt-4 text-lg">Growth isn't an accident. It's engineered.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-card bento-large group glow-hover"> <!-- spans 2 cols -->
+                    <div class="bento-icon-container">
+                        <span class="bento-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+                    </div>
+                    <h3 class="text-xl">Engineered for Growth</h3>
+                    <p class="text-base text-gray-400">Data, psychology, and deep competitive research back every campaign we deploy. No guesswork, just precision execution.</p>
+                </div>
+                <div class="bento-card group glow-hover"> <!-- 1 col -->
+                    <div class="bento-icon-container">
+                        <span class="bento-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>
+                    </div>
+                    <h3 class="text-xl">Full-Funnel Strategy</h3>
+                    <p class="text-base text-gray-400">We optimize the entire journey—from the first cold click to a loyal, repeat customer.</p>
+                </div>
+                <div class="bento-card group glow-hover"> <!-- 1 col -->
+                    <div class="bento-icon-container">
+                        <span class="bento-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span>
+                    </div>
+                    <h3 class="text-xl">Speed to Market</h3>
+                    <p class="text-base text-gray-400">Agile sprints ensure your campaigns and sites go live in days, not months.</p>
+                </div>
+                <div class="bento-card bento-wide group glow-hover"> <!-- spans 3 cols -->
+                    <div class="bento-icon-container shrink-0">
+                        <span class="bento-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl">ROI-Obsessed</h3>
+                        <p class="text-base text-gray-400">We treat your budget like our own. Every dollar is tracked, rigorously optimized, and reported with complete, uncompromising transparency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 4rem 0; position: relative; overflow: hidden; z-index: 10;">
+        <div class="absolute w-full h-full" style="top:0; left:0; background: rgba(14,165,233,0.05);"></div>
+        <div class="container relative z-10 glow-hover" style="text-align: center; padding: 2.5rem; border-radius: 2rem;">
+            <h2 class="text-3xl md:text-5xl font-bold mb-8" style="margin-bottom: 2rem;">Ready to Build a Presence That
+                Performs?</h2>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="/pages/contact.html" class="btn-primary"
+                    style="background: white; color: black; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">Book a Free
+                    Call</a>
+                <a href="#" class="btn-glass">WhatsApp Us</a>
+            </div>
+            <div style="height: 2rem;"></div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-py relative z-10"
+        style="background: rgba(255,255,255,0.02); scroll-margin-top: 6rem;">
+        <div class="container" style="max-width: 48rem;"> <!-- max-w-3xl -->
+            <h2 class="text-3xl font-bold text-center mb-12" style="margin-bottom: 3rem;">Frequently Asked Questions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <!-- Left Column (Items 1-5) -->
+                <div class="flex flex-col gap-4">
+                    <!-- 1. Pricing -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            How is your pricing structured?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>Our pricing is based on your business goals, target market, and the scope of services
+                                required.</p>
+                            <p class="mt-2">We don’t believe in one-size-fits-all packages — every strategy is
+                                custom-built for measurable growth.</p>
+                        </div>
+                    </details>
+
+                    <!-- 2. Results Timeline -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            How long does it take to see results?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>Timelines vary by service:</p>
+                            <ul
+                                style="list-style-type: disc; list-style-position: inside; margin-top: 0.5rem; margin-left: 1rem;">
+                                <li>Paid Ads & Lead Generation: 7–14 days</li>
+                                <li>Social Media Growth: 30–90 days</li>
+                                <li>SEO & Organic Growth: 3–6 months</li>
+                            </ul>
+                            <p class="mt-2">We focus on short-term performance and long-term scalability.</p>
+                        </div>
+                    </details>
+
+                    <!-- 3. Guarantee -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            Do you guarantee results?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>We don’t make unrealistic promises or false guarantees.</p>
+                            <p class="mt-2">However, our data-driven strategies, continuous optimization, and
+                                performance-focused execution are designed to deliver the best possible ROI.</p>
+                        </div>
+                    </details>
+
+                    <!-- 4. Contract -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            Is there a minimum contract period?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>No. We offer flexible monthly plans.</p>
+                            <p class="mt-2">Long-term engagements are recommended only for brands looking for
+                                sustainable and scalable growth.</p>
+                        </div>
+                    </details>
+
+                    <!-- 5. Industries -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            Which industries do you work with?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>We work across multiple industries, including:</p>
+                            <ul
+                                style="list-style-type: disc; list-style-position: inside; margin-top: 0.5rem; margin-left: 1rem;">
+                                <li>E-commerce</li>
+                                <li>Real Estate</li>
+                                <li>Coaches & Consultants</li>
+                                <li>Startups & Personal Brands</li>
+                                <li>Local & Service-Based Businesses</li>
+                            </ul>
+                            <p class="mt-2">If your niche is unique, we tailor strategies specifically for your market.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Right Column (Items 6-10) -->
+                <div class="flex flex-col gap-4">
+                    <!-- 6. International -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            How do you work with international clients?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>We collaborate seamlessly through Zoom/Google Meet, shared dashboards, and regular
+                                reporting.</p>
+                            <p class="mt-2">Our team has experience working with clients in India, the US, the UK, and
+                                the UAE.</p>
+                        </div>
+                    </details>
+
+                    <!-- 7. Reporting -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            How do you handle reporting and communication?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>You get:</p>
+                            <ul
+                                style="list-style-type: disc; list-style-position: inside; margin-top: 0.5rem; margin-left: 1rem;">
+                                <li>Weekly or monthly performance reports</li>
+                                <li>Clear KPIs and actionable insights</li>
+                                <li>A dedicated account manager</li>
+                                <li>Complete transparency throughout the process</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 8. Consultation -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            Is the consultation free?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>Yes <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-green-500"><polyline points="20 6 9 17 4 12"></polyline></svg></p>
+                            <p class="mt-2">We offer a free strategy consultation to understand your goals and recommend
+                                a clear growth roadmap.</p>
+                        </div>
+                    </details>
+
+                    <!-- 9. Payment -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            What payment methods do you accept?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>We accept:</p>
+                            <ul
+                                style="list-style-type: disc; list-style-position: inside; margin-top: 0.5rem; margin-left: 1rem;">
+                                <li>Bank Transfers</li>
+                                <li>UPI</li>
+                                <li>International Payments (for global clients)</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 10. Getting Started (NEW) -->
+                    <details class="glass-card group">
+                        <summary
+                            class="font-semibold cursor-pointer list-none flex justify-between items-center text-lg">
+                            How do I get started?
+                            <span>↓</span>
+                        </summary>
+                        <div class="text-gray-400 mt-4 text-sm leading-relaxed">
+                            <p>Simply click the "Start Your Project" button or book a free consultation call.</p>
+                            <p class="mt-2">We’ll discuss your goals, analyze your current presence, and create a
+                                tailored growth plan for you.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Task 6) -->
+<footer class="footer relative z-10 overflow-hidden">
+    <div class="container footer-grid" style="padding-top: 4rem;">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+            <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                <img src="/new_logo.png" alt="Zeonify" style="width: 2.5rem;" class="logo-white-bg">
+                <span class="logo-text" style="font-size: 1.25rem; color: #fff;">Zeonify Global</span>
+            </a>
+            <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 24px;">
+                <a href="https://www.instagram.com/zeonifyglobal?igsh=YzlkenoxdG1lNGNu" target="_blank" class="social-icon-btn" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://www.facebook.com/share/18vbwyXvWK/" target="_blank" class="social-icon-btn" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/zeonify-global/" target="_blank" class="social-icon-btn" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+            </div>
+        </div>
+        <!-- Services -->
+        <div class="footer-col">
+            <h4>Services</h4>
+            <a href="/pages/services/brand-consulting.html">Brand Strategy</a>
+            <a href="/pages/services/website-development.html">Web Development</a>
+            <a href="/pages/services/seo-optimization.html">SEO &amp; Performance</a>
+            <a href="/pages/services/social-media-marketing.html">Social Media</a>
+            <a href="/pages/services/content-marketing.html">Content Creation</a>
+            <a href="/pages/services/performance-marketing.html">Performance Marketing</a>
+        </div>
+        <!-- Company -->
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="/pages/about.html">About Us</a>
+            <a href="/pages/work.html">Our Work</a>
+            <a href="/pages/careers.html">Careers</a>
+            <a href="/pages/contact.html">Contact</a>
+        </div>
+        <!-- Resources -->
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="#">Blog</a>
+            <a href="/pages/work.html">Case Studies</a>
+            <a href="#faq">FAQ</a>
+            <a href="/pages/contact.html">Support</a>
+        </div>
+        <!-- Newsletter -->
+        <div class="footer-newsletter">
+            <h4 style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #475569; margin-bottom: 8px;">Stay Updated</h4>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 12px;">Latest insights and industry trends.</p>
+            <form>
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="hover:opacity-90 transition-opacity">Subscribe</button>
+            </form>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; 2026 Zeonify. All rights reserved.</p>
+        <div class="flex gap-6">
+            <a href="/pages/privacy.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Privacy Policy</a>
+            <a href="/pages/terms.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Terms of Service</a>
+            <a href="/pages/cookie.html" style="color: #475569; text-decoration: none;" class="hover:text-gray-300 transition-colors">Cookie Policy</a>
+        </div>
+    </div>
+</footer>
+<!-- Cookie Consent -->
+<div id="cookie-consent" class="cookie-consent" style="display: none;">
+    <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. <a href="/pages/cookie.html">Learn more</a></p>
+    <div class="cookie-consent-actions">
+        <button id="cookie-decline" class="cookie-btn cookie-btn-decline">Decline</button>
+        <button id="cookie-accept" class="cookie-btn cookie-btn-accept">Accept</button>
+    </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
