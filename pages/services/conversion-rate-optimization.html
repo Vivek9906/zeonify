@@ -107,6 +107,41 @@
     </style>
 </head>
 <body>
+    <!-- PAGE LOADER -->
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="logo-mark">
+                <!-- Inner SVG Icon -->
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="url(#loaderGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="z-icon">
+                    <defs>
+                        <linearGradient id="loaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0EA5E9" />
+                            <stop offset="50%" stop-color="#8B5CF6" />
+                            <stop offset="100%" stop-color="#14B8A6" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M4 6h16l-10 12h10" class="z-path" stroke-dasharray="100" stroke-dashoffset="100"/>
+                </svg>
+            </div>
+            
+            <div class="brand-text">
+                <span class="letter">Z</span>
+                <span class="letter">E</span>
+                <span class="letter">O</span>
+                <span class="letter">N</span>
+                <span class="letter">I</span>
+                <span class="letter">F</span>
+                <span class="letter space">Y</span>
+                <span class="letter accent">G</span>
+                <span class="letter accent">L</span>
+                <span class="letter accent">O</span>
+                <span class="letter accent">B</span>
+                <span class="letter accent">A</span>
+                <span class="letter accent">L</span>
+            </div>
+        </div>
+    </div>
+
     <!-- TOPBAR -->
     <nav id="topbar" class="topbar">
         <div class="container topbar-inner">
@@ -473,37 +508,9 @@
     
 <!-- CodePen Animation Scripts -->
 <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
-<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/DrawSVGPlugin3.min.js"></script>
-<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/CustomEase3.min.js"></script>
-<script>
-  (function() {
-    let mainSVG = document.querySelector('#mainSVG');
-    if (!mainSVG) return;
-    
-    // Theme colors: Brand Primary (Sky 500), lighter Sky, Brand Secondary (Violet 500), lighter Violet, Brand Accent (Teal 500), lighter Teal
-    let colorArray = ['#0EA5E9', '#0EA5E9', '#8B5CF6', '#8B5CF6', '#14B8A6', '#14B8A6'];
-    let allRibbons = gsap.utils.toArray('#ribbon path');
-    let ribbonEase = CustomEase.create("custom", "M0,0 C0.2,0 0.327,0.248 0.46,0.454 0.605,0.68 0.704,1 1,1 ");
 
-    gsap.set('#mainSVG', { visibility: 'visible' });
-    gsap.set(allRibbons, { stroke: gsap.utils.wrap(colorArray) });
+<script src="https://unpkg.com/gsap@3/dist/CustomEase.min.js"></script>
 
-    let tl = gsap.timeline({repeat: -1});
-    tl.fromTo(allRibbons, {
-        drawSVG: gsap.utils.wrap(['100% 84%','100% 84%','100% 83.8%',  '100% 85%',  '100% 84%', '100% 85%'])
-    }, {
-        duration: 2,
-        drawSVG: gsap.utils.wrap(['0% 16%', '0% 16%', '0% 16.2%', '0% 15%', '0% 16%', '0% 15%']),
-        stagger: { each: 0.12 },
-        ease: ribbonEase
-    })
-    .to('#ribbon', {
-        duration: tl.recent().duration(),
-        x: 276,
-        ease: 'linear'
-    }, 0);
-  })();
-</script>
 
 <script type="module" src="/src/main.js"></script>
     <script>

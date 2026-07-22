@@ -2,11 +2,13 @@
 import './style.css'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { animate, stagger } from 'motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
+try {
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();
   }
@@ -182,26 +184,38 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // --- ZEONIFY OVERHAUL: NEW JS --- //
 
-  // Task 11: Loading Animation
+  // Motion One Loading Animation
   const loader = document.getElementById('page-loader');
   if (loader) {
-    const startTime = Date.now();
-    const hideLoader = () => {
-      const elapsed = Date.now() - startTime;
-      const delay = Math.max(0, 3200 - elapsed);
-      setTimeout(() => {
-        loader.classList.add('loader--hidden');
-        setTimeout(() => loader.remove(), 500);
-      }, delay);
+    let hasLoaded = document.readyState === 'complete';
+    window.addEventListener('load', () => { hasLoaded = true; });
+    setTimeout(() => { hasLoaded = true; }, 5000); // Fallback
+
+    const playLoaderAnimation = () => {
+      const sequence = [
+        // 1. Draw the Z path
+        ['.z-path', { strokeDashoffset: [100, 0] }, { duration: 1.2, ease: 'easeInOut' }],
+        // 2. Spring up the letters
+        ['.brand-text .letter', { y: [20, 0], opacity: [0, 1] }, { duration: 0.8, delay: stagger(0.06), at: '-0.8' }]
+      ];
+
+      animate(sequence).then(() => {
+        const checkLoad = setInterval(() => {
+          if (hasLoaded) {
+            clearInterval(checkLoad);
+            animate([
+              ['.loader-content', { opacity: 0, scale: 0.95 }, { duration: 0.5, ease: 'easeIn' }],
+              ['#page-loader', { opacity: 0 }, { duration: 0.3, at: '+0.1' }]
+            ]).then(() => {
+              loader.style.display = 'none';
+              loader.remove();
+            });
+          }
+        }, 100);
+      });
     };
 
-    if (document.readyState === 'complete') {
-      hideLoader();
-    } else {
-      window.addEventListener('load', hideLoader);
-      // Fallback in case load hangs
-      setTimeout(hideLoader, 10000);
-    }
+    playLoaderAnimation();
   }
 
   // Hide Floating Nav completely on Project Details page
@@ -415,4 +429,5 @@ setTimeout(() => {
 
   
 
-});
+} catch(e) { alert('MAIN JS ERROR: ' + e.message + '\n' + e.stack); } });
+
