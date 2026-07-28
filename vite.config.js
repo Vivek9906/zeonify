@@ -1,22 +1,36 @@
 import { defineConfig } from 'vite'
-import { resolve } from 'path'
+import { resolve, dirname } from 'path'
+import { fileURLToPath } from 'url'
+import fs from 'fs'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
+
+function getHtmlEntries(dir, entries = {}) {
+  const files = fs.readdirSync(dir);
+  for (const file of files) {
+    const fullPath = resolve(dir, file);
+    const stat = fs.statSync(fullPath);
+    if (stat.isDirectory() && file !== 'node_modules' && file !== 'dist') {
+      getHtmlEntries(fullPath, entries);
+    } else if (file.endsWith('.html')) {
+      // Create a relative path without extension as the entry name
+      let entryName = fullPath.replace(__dirname, '').replace(/^[\\\/]+/, '').replace('.html', '');
+      // Replace path separators with underscores for rollup entry names
+      entryName = entryName.replace(/[\\\/]/g, '_');
+      // special case for index.html at root
+      if (entryName === 'index') entryName = 'main';
+      entries[entryName] = fullPath;
+    }
+  }
+  return entries;
+}
 
 export default defineConfig({
   plugins: [],
   build: {
     rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        about: resolve(__dirname, 'pages/about.html'),
-        careers: resolve(__dirname, 'pages/careers.html'),
-        contact: resolve(__dirname, 'pages/contact.html'),
-        cookie: resolve(__dirname, 'pages/cookie.html'),
-        privacy: resolve(__dirname, 'pages/privacy.html'),
-        serviceDetail: resolve(__dirname, 'pages/service-detail.html'),
-        services: resolve(__dirname, 'pages/services.html'),
-        terms: resolve(__dirname, 'pages/terms.html'),
-        work: resolve(__dirname, 'pages/work.html')
-      }
+      input: getHtmlEntries(__dirname)
     }
   }
 })
