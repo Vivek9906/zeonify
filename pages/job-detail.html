@@ -13,19 +13,26 @@
             const roleId = params.get('role');
 
             const roles = {
-                'frontend': {
-                    title: 'Senior Frontend Engineer',
+                'bde': {
+                    title: 'Business Development Executive',
+                    dept: 'Sales',
+                    location: 'Remote',
+                    desc: 'Drive business growth by identifying new opportunities, building client relationships, and closing deals. Experience with tech and agency sales is a plus.',
+                    reqs: ['3+ years in B2B sales or business development', 'Proven track record of meeting and exceeding sales targets', 'Excellent communication and negotiation skills', 'Understanding of digital marketing and tech services']
+                },
+                'fullstack': {
+                    title: 'Full Stack Developer',
                     dept: 'Engineering',
                     location: 'Remote',
-                    desc: 'Build world-class animated web experiences for our clients. You\'ll own the frontend architecture on our flagship accounts and mentor junior engineers.',
-                    reqs: ['5+ years of React experience', 'Expertise in GSAP and WebGL/Three.js', 'Strong portfolio of animated/interactive web experiences', 'Experience mentoring junior devs']
+                    desc: 'Develop scalable web applications from frontend to backend. You will work on robust APIs, databases, and responsive user interfaces.',
+                    reqs: ['3+ years of full stack web development', 'Expertise in React, Node.js, and Next.js', 'Strong understanding of databases (SQL & NoSQL)', 'Experience building RESTful APIs']
                 },
-                'marketing': {
-                    title: 'Digital Marketing Manager',
-                    dept: 'Growth',
-                    location: 'London / Remote',
-                    desc: 'Lead multi-channel campaigns for our top-tier brand clients. You\'ll manage paid social, organic, and email with full ownership over performance.',
-                    reqs: ['4+ years managing performance marketing campaigns', 'Deep knowledge of Meta Ads and Google Ads', 'Data-driven with strong analytical skills', 'Client-facing experience']
+                'ai': {
+                    title: 'AI Automation Engineer',
+                    dept: 'Engineering',
+                    location: 'Remote',
+                    desc: 'Design and implement AI-driven automation systems. You\'ll build intelligent workflows and integrate cutting-edge models into our core products.',
+                    reqs: ['Proficiency in Python and JavaScript', 'Experience working with LLM APIs (OpenAI, Anthropic, etc.)', 'Experience with automation tools (Zapier, Make, n8n)', 'Strong problem solving and architectural skills']
                 }
             };
 
@@ -131,7 +138,7 @@
     <div class="container topbar-inner">
         <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
             <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
-            <span class="logo-text" style="font-size: 1.5rem; color: #fff;">Zeonify Global</span>
+            <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase;"><span style="color: #ffffff;">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
         </a>
         <a href="/pages/contact.html" class="btn-cta group">
             <span>Get Free Consultation</span>
@@ -365,7 +372,7 @@
         <div class="footer-brand">
             <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
                 <img src="/new_logo.png" alt="Zeonify" style="width: 2.5rem;" class="logo-white-bg">
-                <span class="logo-text" style="font-size: 1.25rem; color: #fff;">Zeonify Global</span>
+                <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase;"><span style="color: #ffffff;">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
             </a>
             <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
             <div style="display: flex; gap: 1rem; margin-top: 24px;">
@@ -380,16 +387,6 @@
                 </a>
             </div>
         </div>
-        <!-- Services -->
-        <div class="footer-col">
-            <h4>Services</h4>
-            <a href="/pages/services/brand-consulting.html">Brand Strategy</a>
-            <a href="/pages/services/website-development.html">Web Development</a>
-            <a href="/pages/services/seo-optimization.html">SEO &amp; Performance</a>
-            <a href="/pages/services/social-media-marketing.html">Social Media</a>
-            <a href="/pages/services/content-marketing.html">Content Creation</a>
-            <a href="/pages/services/performance-marketing.html">Performance Marketing</a>
-        </div>
         <!-- Company -->
         <div class="footer-col">
             <h4>Company</h4>
@@ -401,8 +398,6 @@
         <!-- Resources -->
         <div class="footer-col">
             <h4>Resources</h4>
-            <a href="#">Blog</a>
-            <a href="/pages/work.html">Case Studies</a>
             <a href="#faq">FAQ</a>
             <a href="/pages/contact.html">Support</a>
         </div>
