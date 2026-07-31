@@ -73,6 +73,10 @@
 </a>
         
         <div style="display: flex; align-items: center; gap: 1rem;">
+            <!-- Mobile Hamburger Button -->
+            <button class="mobile-nav-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+            </button>
             <button class="theme-toggle-btn" aria-label="Toggle Theme">
                 <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
                 <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
@@ -305,6 +309,35 @@
 
 
 <script type="module" src="/src/main.js"></script>
-<script src="https://unpkg.com/lucide@latest"></script></body>
+<script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <div class="mobile-nav-content">
+            <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">&times;</button>
+            <div class="mobile-nav-links">
+                <a href="/index.html" class="mobile-nav-link">Home</a>
+                <a href="/pages/about.html" class="mobile-nav-link">About</a>
+                
+                <details class="mobile-nav-accordion">
+                    <summary class="mobile-nav-link" style="list-style:none; display:flex; justify-content:center; align-items:center; gap: 8px;">
+                        Services
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="mobile-mega-menu">
+                        <a href="/pages/services.html" class="mobile-mega-link" style="font-weight: bold; color: var(--color-brand-primary);">View All Services &rarr;</a>
+                        <a href="/pages/services/seo-optimization.html" class="mobile-mega-link">SEO Optimization</a>
+                        <a href="/pages/services/website-development.html" class="mobile-mega-link">Website Development</a>
+                        <a href="/pages/services/web-app-development.html" class="mobile-mega-link">Web App Development</a>
+                        <a href="/pages/services/digital-strategy.html" class="mobile-mega-link">Digital Strategy</a>
+                    </div>
+                </details>
+                
+                <a href="/pages/work.html" class="mobile-nav-link">Work</a>
+                <a href="/pages/careers.html" class="mobile-nav-link">Careers</a>
+                <a href="/pages/contact.html" class="mobile-nav-link">Contact</a>
+            </div>
+        </div>
+    </div>
+</body>
 
 </html>

@@ -519,3 +519,27 @@ setTimeout(() => {
   }
 
 } catch(e) { alert('MAIN JS ERROR: ' + e.message + '\n' + e.stack); } });
+
+
+// --- Mobile Navigation Overlay Logic ---
+document.addEventListener('DOMContentLoaded', () => {
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+  const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+
+  if (mobileMenuBtn && mobileNavClose && mobileNavOverlay) {
+    const toggleMenu = () => {
+      const isActive = mobileNavOverlay.classList.contains('active');
+      if (isActive) {
+        mobileNavOverlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+      } else {
+        mobileNavOverlay.classList.add('active');
+        document.body.classList.add('menu-open');
+      }
+    };
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    mobileNavClose.addEventListener('click', toggleMenu);
+  }
+});
