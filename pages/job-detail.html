@@ -85,7 +85,7 @@
     <style>
         .form-group { margin-bottom: 1.5rem; }
         .form-label { display: block; font-size: 0.875rem; color: #94a3b8; margin-bottom: 0.5rem; font-weight: 500; }
-        .form-input { width: 100%; bg-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1rem; color: white; transition: border-color 0.2s; background-color: rgba(255,255,255,0.03); }
+        .form-input { width: 100%; bg-color: var(--hero-grid); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.75rem 1rem; color: white; transition: border-color 0.2s; background-color: var(--hero-grid); }
         .form-input:focus { outline: none; border-color: var(--color-brand-primary); }
         .file-upload { position: relative; overflow: hidden; display: inline-block; width: 100%; }
         .file-upload input[type=file] { position: absolute; font-size: 100px; opacity: 0; right: 0; top: 0; cursor: pointer; }
@@ -136,14 +136,23 @@
     <!-- TOPBAR -->
 <nav id="topbar" class="topbar">
     <div class="container topbar-inner">
-        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
-            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
-            <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase;"><span style="color: #ffffff;">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
-        </a>
-        <a href="/pages/contact.html" class="btn-cta group">
+        <a href="/index.html" class="brand-logo">
+    <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg">
+    <span class="brand-text">
+        ZEONIFY <span class="brand-highlight">GLOBAL</span>
+    </span>
+</a>
+        
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="theme-toggle-btn" aria-label="Toggle Theme">
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            </button>
+            <a href="/pages/contact.html" class="btn-cta group">
             <span>Get Free Consultation</span>
             <span style="transition: transform 0.3s;" class="group-hover:translate-x-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 inline-block"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
         </a>
+        </div>
     </div>
 </nav>
 
@@ -220,12 +229,12 @@
 </nav>
 
 
-\n\n\n\n\n\n
+
 
 
     
     <!-- PAGE CONTENT -->
-    <section class="section-py relative z-10" style="padding-top: 10rem;">
+    <section class="careers-section section-py relative z-10" style="padding-top: 10rem;">
       <div class="container" style="max-width: 1200px; margin: 0 auto;">
         
         <!-- Go Back Button -->
@@ -372,7 +381,7 @@
         <div class="footer-brand">
             <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
                 <img src="/new_logo.png" alt="Zeonify" style="width: 2.5rem;" class="logo-white-bg">
-                <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase;"><span style="color: #ffffff;">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
+                <span class="brand-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase; text-shadow: none; transform: translateY(-1px); line-height: 1; display: inline-block;">ZEONIFY <span style="color: #00b4ff;">GLOBAL</span></span>
             </a>
             <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
             <div style="display: flex; gap: 1rem; margin-top: 24px;">
@@ -428,5 +437,5 @@
 
 
 <script type="module" src="/src/main.js"></script>
-<script src="https://unpkg.com/lucide@latest"></script>`n</body>
+<script src="https://unpkg.com/lucide@latest"></script></body>
 </html>

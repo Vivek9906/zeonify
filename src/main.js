@@ -1,4 +1,3 @@
-
 import './style.css'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -6,12 +5,34 @@ import { animate, stagger } from 'motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// --- Theme Logic ---
+const initTheme = () => {
+  const savedTheme = localStorage.getItem('zeonify-theme');
+  if (savedTheme) {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+};
+initTheme();
+
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
 try {
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();
   }
+
+  // Theme Toggle Button Logic
+  const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
+  themeToggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('zeonify-theme', newTheme);
+    });
+  });
 
   // Initial Load Animation (Hero)
   const heroTl = gsap.timeline();
@@ -461,16 +482,16 @@ setTimeout(() => {
                   t.classList.remove('text-white');
                   t.classList.add('text-gray-400');
                   const ind = t.querySelector('.indicator');
-                  if(ind) ind.classList.remove('opacity-100', 'animate-pulse');
-                  if(ind) ind.classList.add('opacity-0');
+                  if(ind) ind.classList.remove('active-pulse');
+                  
               });
 
               // Set active tab
               tab.classList.add('active', 'text-white');
               tab.classList.remove('text-gray-400');
               const activeInd = tab.querySelector('.indicator');
-              if(activeInd) activeInd.classList.remove('opacity-0');
-              if(activeInd) activeInd.classList.add('opacity-100', 'animate-pulse');
+              
+              if(activeInd) activeInd.classList.add('active-pulse');
 
               // Animate Card Change
               if (serviceCardContent && serviceCardDisplay) {

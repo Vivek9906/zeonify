@@ -69,14 +69,22 @@
     <!-- TOPBAR -->
 <nav id="topbar" class="topbar">
     <div class="container topbar-inner">
-        <a href="/index.html" class="brand-logo" style="display: flex; align-items: center; gap: 8px;">
-            <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg" style="width: 3rem;">
-            <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase;"><span style="color: #ffffff;">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
-        </a>
-        <a href="/pages/contact.html" class="btn-cta">
-            <span>Get Free Consultation</span>
-            <span class="btn-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-        </a>
+        <a href="/index.html" class="brand-logo">
+    <img src="/new_logo.png" alt="Zeonify Logo" class="logo-white-bg">
+    <span class="brand-text">
+        ZEONIFY <span class="brand-highlight">GLOBAL</span>
+    </span>
+</a>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <button class="theme-toggle-btn" aria-label="Toggle Theme">
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+            </button>
+            <a href="/pages/contact.html" class="btn-cta">
+                <span>Get Free Consultation</span>
+                <span class="btn-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </a>
+        </div>
     </div>
 </nav>
 
@@ -155,7 +163,7 @@
 </nav>
 
 
-\n\n
+
 
 <!-- Hero Section -->
     <section id="hero" class="hero-section" style="background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 64px 64px;">
@@ -215,7 +223,7 @@
             }
             .stacking-card {
                 position: sticky;
-                background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+                background: var(--card-bg-gradient);
                 backdrop-filter: blur(20px);
                 border: 1px solid rgba(255, 255, 255, 0.05);
                 border-radius: 2rem;
@@ -245,13 +253,13 @@
                 font-size: 2rem;
                 font-weight: 700;
                 margin-bottom: 1rem;
-                color: #f8fafc;
+                color: var(--color-text-main);
                 font-family: var(--font-heading);
             }
             .stack-desc {
                 font-size: 1.125rem;
                 line-height: 1.7;
-                color: #94a3b8;
+                color: var(--color-text-muted);
             }
             
             /* Stacking offsets */
@@ -285,8 +293,8 @@
                         <i data-lucide="monitor-smartphone" style="width: 2.5rem; height: 2.5rem;"></i>
                     </div>
                     <div class="stack-content">
-                        <h3 class="stack-title">High-Performance Web Experiences</h3>
-                        <p class="stack-desc">We engineer lightning-fast, conversion-optimized websites that don't just look stunning—they perform. Built with clean code, seamless animations, and a mobile-first architecture that search engines and users love. Turn clicks into clients.</p>
+                        <h3 class="stack-title">Website Development</h3>
+                        <p class="stack-desc">We build modern, lightning-fast websites engineered to rank, convert, and grow. Every site we develop is SEO-optimized from the ground up, clean code, fast load times, and mobile-first structure that search engines love. Whether you're a startup or an established brand, we craft industry-specific designs tailored to your audience. Our websites are lead-ready with strategic CTAs, secure with SSL & best-in-class hosting standards, and built to turn every visitor into a paying customer.</p>
                     </div>
                 </div>
 
@@ -296,8 +304,8 @@
                         <i data-lucide="pen-tool" style="width: 2.5rem; height: 2.5rem;"></i>
                     </div>
                     <div class="stack-content">
-                        <h3 class="stack-title">Unforgettable Brand Identities</h3>
-                        <p class="stack-desc">Your first impression matters. From striking logos and complete brand identity kits to scroll-stopping social creatives, we design visuals that demand attention. We blend strategic psychology with modern aesthetics to build instant trust and reinforce your brand's authority.</p>
+                        <h3 class="stack-title">Graphic Design</h3>
+                        <p class="stack-desc">Your brand's first impression is everything, we make sure it's unforgettable. From logo creation and full brand identity kits to social media creatives, banners, and marketing collateral, every design we deliver is strategic, modern, and conversion-focused. We design with your target audience in mind, ensuring visuals that don't just look stunning but build instant trust, reinforce brand authority, and drive action across every platform.</p>
                     </div>
                 </div>
 
@@ -307,8 +315,8 @@
                         <i data-lucide="bar-chart-2" style="width: 2.5rem; height: 2.5rem;"></i>
                     </div>
                     <div class="stack-content">
-                        <h3 class="stack-title">Data-Driven SEO</h3>
-                        <p class="stack-desc">We don't guess; we rank. Through technical audits, high-authority link building, and targeted keyword domination, we turn search engines into your most powerful lead generation engine.</p>
+                        <h3 class="stack-title">SEO</h3>
+                        <p class="stack-desc">We don't guess, we rank. Our data-driven SEO strategies cover everything from technical audits and on-page optimization to high-authority link building and keyword domination. We analyze your competitors, target buyer-intent keywords, and build a roadmap that drives consistent organic traffic month after month. Whether you're a local business or a global brand, we turn search engines into your #1 lead generation machine.</p>
                     </div>
                 </div>
 
@@ -318,8 +326,8 @@
                         <i data-lucide="smartphone" style="width: 2.5rem; height: 2.5rem;"></i>
                     </div>
                     <div class="stack-content">
-                        <h3 class="stack-title">Growth-Driven Socials</h3>
-                        <p class="stack-desc">Likes don't pay the bills—results do. We execute platform-specific strategies across Instagram, LinkedIn, and Facebook that spark genuine engagement and convert passive followers into loyal customers.</p>
+                        <h3 class="stack-title">Social Media Marketing</h3>
+                        <p class="stack-desc">Likes don't pay bills, results do. We build and execute platform-specific social media strategies across Instagram, Facebook, LinkedIn, and more that grow your audience, spark engagement, and convert followers into loyal customers. From content creation and community management to paid ad campaigns and performance tracking, we turn your social presence into a consistent, scalable revenue channel for your business.</p>
                     </div>
                 </div>
             </div>
@@ -1017,7 +1025,7 @@
         <div class="footer-brand">
             <a href="/index.html" class="block" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
                 <img src="/new_logo.png" alt="Zeonify" style="width: 2.5rem;" class="logo-white-bg">
-                <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase;"><span style="color: #ffffff;">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
+                <span class="logo-text" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1; transform: translateY(0); line-height: 1; display: inline-block;"><span style="color: var(--color-text-main);">ZEONIFY</span> <span style="color: #00b4ff;">GLOBAL</span></span>
             </a>
             <p style="margin-top: 1rem;">Building digital experiences that matter. Innovative solutions for forward-thinking brands.</p>
             <div style="display: flex; gap: 1rem; margin-top: 24px;">
