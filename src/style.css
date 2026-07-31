@@ -3185,10 +3185,8 @@ body, p, .hero-desc, .card-desc, .contact-subtext {
 
 /* 3. Breakpoints & Grid Collapse */
 @media (max-width: 768px) {
-    /* Collapse all grids to single column */
-    .grid-cols-2, .grid-cols-3, .grid-cols-4, .grid-cols-12,
-    .md\:grid-cols-2, .md\:grid-cols-3, .md\:grid-cols-4,
-    .lg\:grid-cols-12, .bento-grid, .contact-grid, .footer-grid, .service-grid, .about-hero-inner {
+    /* Collapse specific layout grids to single column */
+    .bento-grid, .contact-grid, .footer-grid, .service-grid, .about-hero-inner {
         display: flex !important;
         flex-direction: column !important;
         width: 100% !important;
